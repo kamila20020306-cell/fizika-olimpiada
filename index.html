@@ -157,6 +157,9 @@ table.rt td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:
 /* модальное */
 .modal{position:fixed;inset:0;background:rgba(5,8,30,.6);display:grid;place-items:center;z-index:50;padding:16px}
 .modal>div{background:var(--card);color:var(--ink);border-radius:20px;padding:24px;max-width:min(980px,100%);max-height:92vh;overflow:auto;width:100%}
+.pov{z-index:70;background:rgba(5,8,30,.88)}.pov>div{max-width:560px}
+#ptoast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--deep);color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;max-width:min(560px,92vw);opacity:0;pointer-events:none;transition:.25s;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.3)}#ptoast.on{opacity:1;transform:translate(-50%,0)}
+.tour .task,.tour .side{-webkit-user-select:none;user-select:none}.tour input,.tour select{-webkit-user-select:text;user-select:text}
 .modal img{width:100%;display:block;border-radius:10px}
 .res-big{font:800 clamp(56px,9vw,96px)/1 Unbounded,sans-serif;color:var(--pri)}
 /* админ */
@@ -3085,7 +3088,7 @@ async function cabinet(){if(!TOK){location.hash='login';return}await refreshMe()
     <div>${s=='open'?`<button class="btn" data-go="${r}">Начать тур</button>`:s=='cont'?`<button class="btn" data-go="${r}">Продолжить</button>`:a?`<button class="btn soft" data-cert="${a.id}">Сертификат</button>`:`<span class="badge">${failed?'недоступен':'откроется после '+ROMAN[r-1]+' тура'}</span>`}</div></div>`}).join('')}</div>
   <h2 style="margin-top:40px">Мои сертификаты</h2>${fin.length?`<div class="certs" id="certs">${fin.sort((a,b)=>a.round-b.round).map(a=>`<button data-cert="${a.id}"><img alt="" data-prev="${a.id}"><b>${certTitle(a)}</b><br><span style="color:var(--mute)">${ROMAN[a.round]} тур · ${esc(a.certNo||'')}</span></button>`).join('')}${all5?`<button data-cert="grand"><img alt="" data-prev="grand"><b>Похвальная грамота</b><br><span style="color:var(--mute)">все пять туров</span></button>`:''}</div>`:'<p style="color:var(--mute)">Сертификаты появятся после прохождения первого тура.</p>'}
   <div class="card" style="margin-top:36px"><h3>Как проходит тур</h3><p style="margin:0">После нажатия «Начать тур» запускается таймер, его нельзя поставить на паузу. Ответы сохраняются автоматически: если страница закроется, продолжите с того же места, но время идёт. Каждый тур проходится один раз.</p></div></div>`;
-  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const r=+b.dataset.go;if(st(r)=='cont'){startTour(r);return}confirmBox(`Начать ${ROMAN[r]} тур? У вас будет ${ROUNDS[r].time} минут, тур проходится один раз.`,()=>startTour(r),'Начать')});
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const r=+b.dataset.go;if(st(r)=='cont'){startTour(r);return}procStart(r,()=>startTour(r))});
   app.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>showCert(b.dataset.cert));
   for(const img of app.querySelectorAll('[data-prev]')){const id=img.dataset.prev;certURL(id,0.25).then(u=>{if(u)img.src=u})}
 }
@@ -3095,11 +3098,50 @@ function buildTasks(user,r){const seed=hashStr(user.id+'|'+r+'|fz5');setSeed(see
   const cat=t=>{const x=t.gen.toString();return /type:'(sim|video)'/.test(x)?0:/type:'(order|match|multi)'/.test(x)?1:/fig:/.test(x)?2:3};const lim=[2,1,1,9],pick=[];[0,1,2,3].forEach(c=>pool.filter(t=>cat(t)==c).slice(0,lim[c]).forEach(t=>pick.push(t)));pool.forEach(t=>{if(!pick.includes(t))pick.push(t)});pick.length=Math.min(PER,pick.length);
   return shuf(pick).map((t,i)=>{let x=null;for(let k=0;k<40&&!x;k++){setSeed(seed+i*1009+k*7);x=t.gen()}x.id=t.id;setSeed(seed+i*31);
     if(x.type=='mc'||x.type=='multi')x.perm=shuf(x.opts.map((_,j)=>j));if(x.type=='order')x.perm=(()=>{let p;do{p=shuf(x.opts.map((_,j)=>j))}while(p.every((v,j)=>v==j));return p})();if(x.type=='match')x.rperm=shuf(x.opts.map((_,j)=>j));return x})}
-async function startTour(r){try{const s=await API.start(TOK,r);const tasks=buildTasks(ME,r);const dk='fz_draft_'+ME.id+'_'+r;const dr=LS.get(dk,null)||(window._hotTour&&window._hotTour.round==r?window._hotTour:null);
-    TOUR={round:r,tasks,started:+s.started,deadline:+s.started+ROUNDS[r].time*60000,ans:dr?dr.ans:tasks.map(t=>t.type=='order'?[...t.perm]:t.type=='match'?t.opts.map(()=>-1):t.type=='multi'?[]:null),cur:dr?dr.cur||0:0,dk};
+
+/* ---------- Прокторинг (наблюдение в браузере) ---------- */
+const MAXV=3,SERIOUS={tab:1,blur:1,fs:1};
+const PK={tab:'Переход на другую вкладку или сворачивание окна',blur:'Переход в другое окно или программу',fs:'Выход из полноэкранного режима',copy:'Попытка копирования',paste:'Попытка вставки',menu:'Попытка открыть контекстное меню',keys:'Запрещённое сочетание клавиш',print:'Нажата клавиша Print Screen',reload:'Страница тура открыта заново (перезагрузка или повторный вход)'};
+const fsOK=()=>{const e=document.documentElement;return !!(e.requestFullscreen||e.webkitRequestFullscreen)};
+const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function goFS(){const e=document.documentElement;try{const p=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(p&&p.catch)p.catch(()=>{})}catch(x){}}
+function exitFS(){try{if(isFS())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(x){}}
+const inTour=()=>TOUR&&!TOUR.sending&&location.hash=='#tour';
+let AWAY=null,PLAST={};
+function pOverlay(html,onMount){let o=document.getElementById('pov');if(o)o.remove();o=document.createElement('div');o.id='pov';o.className='modal pov';o.innerHTML=`<div role="alertdialog" aria-modal="true">${html}</div>`;document.body.appendChild(o);onMount&&onMount(o);return o}
+const pClose=()=>{const o=document.getElementById('pov');if(o)o.remove()};
+function pToast(t){let e=document.getElementById('ptoast');if(!e){e=document.createElement('div');e.id='ptoast';document.body.appendChild(e)}e.textContent=t;e.className='on';clearTimeout(e._t);e._t=setTimeout(()=>e.className='',3200)}
+function pAdd(k,extra){const P=TOUR.proc;const it={t:now(),k};if(extra!=null)it.d=extra;P.log.push(it);if(P.log.length>150)P.log.splice(0,P.log.length-150);if(SERIOUS[k])P.v++;saveDraft();return it}
+function pMinor(k){if(!inTour())return;if(now()-(PLAST[k]||0)<4000)return;PLAST[k]=now();pAdd(k);pToast('⚠ '+PK[k]+' — это запрещено правилами и записано в протокол.')}
+function pViolation(k){const P=TOUR.proc;if(P.v>=MAXV){P.ended=1;saveDraft();pClose();submitTour('proc');return}
+  const fsNeed=P.fs&&!isFS();
+  pOverlay(`<h3 style="color:var(--bad)">Нарушение правил: ${P.v} из ${MAXV}</h3><p><b>${PK[k]}.</b></p><p>Во время тура нельзя покидать страницу олимпиады, переключаться на другие вкладки и программы${P.fs?' и выходить из полноэкранного режима':''}. Все нарушения записываются и видны организаторам.</p><p>${P.v==MAXV-1?'<b>Следующее нарушение автоматически завершит тур</b> — будут засчитаны только уже данные ответы.':'После '+MAXV+'-го нарушения тур будет завершён автоматически.'}</p><div class="row" style="margin-top:16px"><button class="btn" id="pret">${fsNeed?'Вернуться к туру (полный экран)':'Понятно, вернуться к туру'}</button></div>`,o=>{o.querySelector('#pret').onclick=()=>{if(P.fs&&!isFS())goFS();pClose()}})}
+function pAwayStart(kind){if(!inTour()||AWAY)return;AWAY={k:kind,t:now(),it:pAdd(kind)}}
+function pAwayEnd(){if(!AWAY||document.hidden||!document.hasFocus())return;const a=AWAY;AWAY=null;if(!TOUR||TOUR.sending)return;a.it.d=Math.max(1,Math.round((now()-a.t)/1000));saveDraft();pViolation(a.it.k)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(AWAY&&AWAY.k=='blur'){AWAY.k=AWAY.it.k='tab';saveDraft()}else pAwayStart('tab')}else setTimeout(pAwayEnd,50)});
+addEventListener('blur',()=>setTimeout(()=>{if(!document.hasFocus())pAwayStart(document.hidden?'tab':'blur')},120));
+addEventListener('focus',()=>setTimeout(pAwayEnd,50));
+const onFS=()=>{if(!inTour()||!TOUR.proc.fs)return;if(isFS()){const o=document.getElementById('pov');if(o&&o.dataset.fs)pClose();return}
+  if(AWAY||now()-(TOUR.proc.log.length?TOUR.proc.log[TOUR.proc.log.length-1].t:0)<1500){if(!document.getElementById('pov'))pFsGate();return}
+  pAdd('fs');pViolation('fs')};
+document.addEventListener('fullscreenchange',onFS);document.addEventListener('webkitfullscreenchange',onFS);
+function pFsGate(){const o=pOverlay(`<h3>Тур проходит в полноэкранном режиме</h3><p>Нажмите кнопку, чтобы продолжить. Выход из полноэкранного режима во время тура считается нарушением.</p><div class="row" style="margin-top:16px"><button class="btn" id="pgo">Продолжить в полноэкранном режиме</button></div>`,o=>{o.querySelector('#pgo').onclick=()=>{goFS();setTimeout(()=>{if(isFS())pClose()},400)}});o.dataset.fs=1}
+['copy','cut'].forEach(ev=>document.addEventListener(ev,e=>{if(inTour()){e.preventDefault();pMinor('copy')}}));
+document.addEventListener('paste',e=>{if(inTour()){e.preventDefault();pMinor('paste')}});
+document.addEventListener('contextmenu',e=>{if(inTour()){e.preventDefault();pMinor('menu')}});
+document.addEventListener('keydown',e=>{if(!inTour())return;const k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
+  if(e.key=='F12'||(c&&e.shiftKey&&['i','j','c','k'].includes(k))||(c&&['u','p','s'].includes(k))){e.preventDefault();pMinor('keys')}},true);
+addEventListener('keyup',e=>{if(inTour()&&e.key=='PrintScreen')pMinor('print')});
+function procStart(r,go){modal(`<h3>Начать ${ROMAN[r]} тур «${ROUNDS[r].name}»?</h3><p>У вас будет <b>${ROUNDS[r].time} минут</b>, тур проходится один раз.</p>
+  <div class="msg info" style="margin-top:12px"><b>Тур проходит под наблюдением (прокторинг):</b><ul style="margin:8px 0 0;padding-left:20px;line-height:1.55">
+  ${fsOK()?'<li>тур открывается в <b>полноэкранном режиме</b>, выходить из него нельзя;</li>':''}<li>нельзя переходить на другие вкладки, окна и программы, сворачивать браузер;</li><li>копирование, вставка, контекстное меню и инструменты разработчика отключены;</li><li>все нарушения записываются с указанием времени и видны организаторам;</li><li><b>после ${MAXV}-го нарушения тур завершается автоматически</b>.</li></ul></div>
+  <div class="row" style="margin-top:18px"><button class="btn" id="cy">${fsOK()?'Начать в полноэкранном режиме':'Начать тур'}</button><button class="btn soft" data-close>Отмена</button></div>`,m=>{m.querySelector('#cy').onclick=()=>{m.remove();go()}})}
+async function startTour(r){if(fsOK())goFS();try{const s=await API.start(TOK,r);const tasks=buildTasks(ME,r);const dk='fz_draft_'+ME.id+'_'+r;const dr=LS.get(dk,null)||(window._hotTour&&window._hotTour.round==r?window._hotTour:null);
+    TOUR={round:r,tasks,started:+s.started,deadline:+s.started+ROUNDS[r].time*60000,ans:dr?dr.ans:tasks.map(t=>t.type=='order'?[...t.perm]:t.type=='match'?t.opts.map(()=>-1):t.type=='multi'?[]:null),cur:dr?dr.cur||0:0,dk,proc:dr&&dr.proc?dr.proc:{v:0,log:[],fs:fsOK()?1:0}};if(dr&&dr.proc){TOUR.proc.log.push({t:now(),k:'reload'});saveDraft()}
+    if(TOUR.proc.v>=MAXV){TOUR.proc.ended=1;submitTour('proc');return}
     location.hash='tour';if(location.hash=='#tour')tourView()}catch(e){modal(`<h3>Не удалось начать тур</h3><p>${esc(e.message)}</p><button class="btn soft" data-close>Закрыть</button>`)}}
 let tick=0;
-function saveDraft(){if(!TOUR)return;LS.set(TOUR.dk,{ans:TOUR.ans,cur:TOUR.cur});snap()}
+function saveDraft(){if(!TOUR)return;LS.set(TOUR.dk,{ans:TOUR.ans,cur:TOUR.cur,proc:TOUR.proc});snap()}
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
 function tourView(){if(!TOUR){location.hash='cabinet';return}const T=TOUR,i=T.cur,t=T.tasks[i],R=ROUNDS[T.round];
   const answered=k=>{const a=T.ans[k],x=T.tasks[k];if(x.type=='order')return T._touched&&T._touched[k];if(x.type=='match')return a.every(v=>v>=0);if(x.type=='multi')return a.length>0;if(x.type=='sim'&&x.chk)return a!=null;return a!=null&&a!==''};
@@ -3123,7 +3165,7 @@ function tourView(){if(!TOUR){location.hash='cabinet';return}const T=TOUR,i=T.cu
     inp.querySelectorAll('[data-m]').forEach(s=>s.onchange=()=>{const a=[...T.ans[i]];a[+s.dataset.m]=+s.value;set(a)})}
   $('#prv').onclick=()=>{T.cur--;saveDraft();tourView()};$('#nxt').onclick=()=>{if(i==T.tasks.length-1)finishAsk();else{T.cur++;saveDraft();tourView()}};
   app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{T.cur=+b.dataset.j;saveDraft();tourView()});$('#fin').onclick=finishAsk;
-  clearInterval(tick);const upd=()=>{const el=$('#tmr');if(!el||!TOUR){clearInterval(tick);return}const left=TOUR.deadline-now();el.textContent=left>0?String(Math.floor(left/60000)).padStart(2,'0')+':'+String(Math.floor(left/1000)%60).padStart(2,'0'):'00:00';el.classList.toggle('low',left<120000);if(left<=0){clearInterval(tick);submitTour(true)}};upd();tick=setInterval(upd,500);scrollTo(0,0);
+  clearInterval(tick);const upd=()=>{const el=$('#tmr');if(!el||!TOUR){clearInterval(tick);return}const left=TOUR.deadline-now();el.textContent=left>0?String(Math.floor(left/60000)).padStart(2,'0')+':'+String(Math.floor(left/1000)%60).padStart(2,'0'):'00:00';el.classList.toggle('low',left<120000);if(left<=0){clearInterval(tick);submitTour(true)}};upd();tick=setInterval(upd,500);scrollTo(0,0);if(T.proc.fs&&!isFS()&&!document.getElementById('pov'))setTimeout(()=>{if(TOUR===T&&!T.sending&&!isFS()&&!document.getElementById('pov'))pFsGate()},500);
   function finishAsk(){const left=T.tasks.filter((_,k)=>!answered(k)).length;confirmBox(left?`Без ответа осталось заданий: ${left}. Завершить тур?`:'Завершить тур и отправить ответы на проверку?',()=>submitTour(false),'Завершить')}
 }
 function parseNum(s){s=String(s??'').trim().replace(/\s/g,'').replace(/,/g,'.').replace(/[−–]/g,'-');if(!s)return NaN;let m=s.match(/^(-?\d*\.?\d+)\s*[*·×xх]\s*10\^?(-?\d+)$/i);if(m)return +m[1]*10**+m[2];m=s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/);if(m)return +m[1]/+m[2];return Number(s)}
@@ -3134,18 +3176,19 @@ function grade(t,a){if(t.type=='num'||t.type=='video'||(t.type=='sim'&&!t.chk)){
   if(t.type=='match')return a.filter((v,k)=>v==k).length/a.length;return 0}
 function ansText(t,a){if(a==null||a==='')return'—';if(t.type=='mc')return plain(t.opts[a]);if(t.type=='multi')return a.length?a.map(x=>plain(t.opts[x])).join('; '):'—';if(t.type=='order')return a.map(x=>plain(t.opts[x])).join(' → ');if(t.type=='match')return a.map((v,k)=>plain(t.opts[k][0])+' — '+(v>=0?plain(t.opts[v][1]):'?')).join('; ');if(t.type=='sim'&&t.chk)return t.ans(a);return String(a)+(t.unit?' '+t.unit:'')}
 function rightText(t){if(t.type=='mc')return plain(t.opts[0]);if(t.type=='multi')return t.a.map(x=>plain(t.opts[x])).join('; ');if(t.type=='order')return t.opts.map(plain).join(' → ');if(t.type=='match')return t.opts.map(p=>plain(p[0])+' — '+plain(p[1])).join('; ');if(t.type=='sim'&&t.chk)return t.right;return fm(t.a)+(t.unit?' '+t.unit:'')}
-async function submitTour(auto){const T=TOUR;if(!T||T.sending)return;T.sending=true;clearInterval(tick);
+async function submitTour(auto){const T=TOUR;if(!T||T.sending)return;T.sending=true;clearInterval(tick);AWAY=null;pClose();exitFS();const P=T.proc||{v:0,log:[]};
   const res=T.tasks.map((t,k)=>{const f=grade(t,T.ans[k]);return{n:k+1,id:t.id,tp:t.tp,type:t.type,q:plain(t.q).slice(0,600),given:ansText(t,T.ans[k]).slice(0,300),right:plain(rightText(t)).slice(0,300),sol:plain(t.sol||'').slice(0,300),frac:+f.toFixed(3),pts:+(f*PTS).toFixed(1)}});
   const score=+res.reduce((s,x)=>s+x.pts,0).toFixed(1),max=T.tasks.length*PTS,pct=Math.round(score/max*100),passed=pct>=ROUNDS[T.round].pass;
   app.innerHTML='<div class="wrap page"><h2>Проверяем ответы…</h2></div>';
-  try{const r=await API.submit(TOK,{round:T.round,score,max,pct,passed,dur:Math.round((now()-T.started)/1000),answers:res});LS.del(T.dk);for(let k=0;k<PER;k++)LS.del(T.dk+'_s'+k);
-    LAST={attempt:r.attempt,res,auto};TOUR=null;snap();await refreshMe();location.hash='result';if(location.hash=='#result')result()}
+  try{const r=await API.submit(TOK,{round:T.round,score,max,pct,passed,dur:Math.round((now()-T.started)/1000),answers:[...res,{proc:{v:P.v,ended:P.ended?1:0,fs:P.fs,log:P.log}}]});LS.del(T.dk);for(let k=0;k<PER;k++)LS.del(T.dk+'_s'+k);
+    LAST={attempt:r.attempt,res,auto,proc:P};TOUR=null;snap();await refreshMe();location.hash='result';if(location.hash=='#result')result()}
   catch(e){T.sending=false;app.innerHTML=`<div class="wrap page"><h2>Ответы не отправлены</h2><p>${esc(e.message)}</p><button class="btn" id="again">Отправить ещё раз</button></div>`;$('#again').onclick=()=>submitTour(auto)}}
-function result(){if(!LAST){location.hash='cabinet';return}const{attempt:a,res,auto}=LAST;const r=a.round;const grand=a.passed&&r==5;
-  app.innerHTML=`<div class="wrap page"><div class="grid2"><div><p style="color:var(--mute);margin:0">${ROMAN[r]} тур «${ROUNDS[r].name}»${auto?' · время вышло, ответы отправлены автоматически':''}</p>
+function result(){if(!LAST){location.hash='cabinet';return}const{attempt:a,res,auto,proc}=LAST;const r=a.round;const grand=a.passed&&r==5;
+  app.innerHTML=`<div class="wrap page"><div class="grid2"><div><p style="color:var(--mute);margin:0">${ROMAN[r]} тур «${ROUNDS[r].name}»${auto=='proc'?' · тур завершён автоматически из-за нарушений правил':auto?' · время вышло, ответы отправлены автоматически':''}</p>
   <div class="res-big">${a.pct}%</div><p style="font-size:19px;margin-top:6px">${fm(a.score)} из ${a.max} баллов · проходной балл ${ROUNDS[r].pass}%</p>
   ${a.passed?`<div class="msg ok" style="font-size:17px"><b>${grand?'Поздравляем! Вы прошли все пять туров олимпиады и показали высокий уровень знаний.':'Тур пройден!'}</b> ${grand?'Вам вручается похвальная грамота.':`Вы допущены к ${ROMAN[r+1]} туру «${ROUNDS[r+1].name}».`}</div>`
     :`<div class="msg info" style="font-size:17px"><b>В этот раз не хватило ${ROUNDS[r].pass-a.pct}% до проходного балла.</b> ${esc(MOTIV[hashStr(a.id)%MOTIV.length])} Спасибо за участие в олимпиаде!</div>`}
+  ${proc&&proc.v?`<div class="msg" style="margin-top:12px;background:color-mix(in srgb,var(--bad) 10%,transparent)">Зафиксировано нарушений режима: <b>${proc.v}</b>${proc.ended?' — тур завершён досрочно':''}. Протокол передан организаторам.</div>`:''}
   <h3 style="margin-top:26px">Задания тура</h3>${res.map(x=>`<div class="qa" style="display:flex;gap:12px;align-items:center"><span class="badge ${x.frac>=1?'ok':x.frac>0?'':'bad'}">${x.frac>=1?'✓':x.frac>0?'½':'✗'} ${fm(x.pts)}</span><span>${x.n}. ${esc(x.tp)}</span></div>`).join('')}
   <div class="row" style="margin-top:22px">${a.passed&&r<5?`<a class="btn" href="#cabinet">К ${ROMAN[r+1]} туру</a>`:`<a class="btn" href="#cabinet">В кабинет</a>`}<a class="btn soft" href="#reviews">Оставить отзыв</a></div></div>
   <div><h3>${grand?'Ваша похвальная грамота':'Ваш сертификат'}</h3><button class="certs" style="display:block;border:0;background:none;padding:0;width:100%;cursor:pointer" id="cbig"><img id="cimg" alt="Сертификат" style="width:100%;border-radius:12px;border:1px solid var(--line)"></button>
@@ -3215,6 +3258,7 @@ function rules(){app.innerHTML=`<div class="wrap page" style="max-width:900px"><
   <h3>Туры</h3>${[1,2,3,4,5].map(r=>`<div class="qa"><b>${ROMAN[r]} тур «${ROUNDS[r].name}».</b> ${ROUNDS[r].d}. ${PER} заданий × ${PTS} баллов, ${ROUNDS[r].time} мин, проходной балл ${ROUNDS[r].pass}%.</div>`).join('')}
   <p>Следующий тур открывается только после успешного прохождения предыдущего. Каждый тур проходится один раз. Таймер не останавливается при закрытии страницы.</p>
   <h3>Задания и проверка</h3><p>Числа в заданиях генерируются индивидуально для каждого участника. Численный ответ засчитывается, если отличается от точного не более чем на 2% (для измерений по видео и моделям — до 4–10%). Задания на соответствие и порядок оцениваются частично. Результат и сертификат выдаются сразу после проверки.</p>
+  <h3>Прокторинг</h3><p>Туры проходят под автоматическим наблюдением в браузере. Тур открывается в полноэкранном режиме (на устройствах, которые его поддерживают). Во время тура запрещено переходить на другие вкладки, окна и программы, сворачивать браузер и выходить из полноэкранного режима; копирование, вставка и контекстное меню отключены. Все события записываются в протокол с указанием времени и доступны организаторам. После ${MAXV}-го нарушения тур завершается автоматически и проверяются только уже данные ответы. Организаторы вправе аннулировать результат при явных нарушениях.</p>
   <h3>Награды</h3><p>Прошедшие тур получают сертификат с допуском к следующему туру. Не набравшие проходной балл — сертификат участника. Прошедшие все пять туров — похвальную грамоту.</p>
   <h3>Персональные данные</h3><p>Регистрационные данные видят только организаторы. В открытом рейтинге показываются фамилия, инициал имени, категория, учебное заведение, город и баллы.</p>
   <p class="row"><a class="btn" href="#register">Участвовать</a><a class="btn soft" href="#rating">Рейтинг</a></p></div>`}
@@ -3246,9 +3290,9 @@ function adminView(){const D=ADM.data,U=Object.fromEntries(D.users.map(u=>[u.id,
   if(ADM.tab=='ans'){ac.innerHTML=`<div class="row" style="margin-bottom:14px"><div class="seg">${[0,1,2,3,4,5].map(r=>`<button data-r="${r}" class="${ADM.round==r?'on':''}">${r?ROMAN[r]+' тур':'Все туры'}</button>`).join('')}</div>${ADM.uid?`<span class="badge">участник: ${esc(full(U[ADM.uid]||{lname:'?'}))}</span><button class="btn soft sm" id="clru">Показать всех</button>`:''}</div><div id="al"></div>`;
     ac.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ADM.round=+b.dataset.r;adminView()});const cu=$('#clru');if(cu)cu.onclick=()=>{ADM.uid='';adminView()};
     const L=D.attempts.filter(a=>(!ADM.round||a.round==ADM.round)&&(!ADM.uid||a.uid==ADM.uid)).sort((a,b)=>(+b.finished||+b.started)-(+a.finished||+a.started));
-    $('#al').innerHTML=L.length?L.map(a=>{const u=U[a.uid]||{lname:'(удалён)'};const ans=typeof a.answers=='string'?(()=>{try{return JSON.parse(a.answers)}catch(e){return[]}})():(a.answers||[]);
-      return`<details class="att"><summary><b>${esc(full(u))}</b><span class="badge">${esc(TRACK[u.track]||'')}</span><span>${ROMAN[a.round]} тур</span>${a.finished?`<span class="badge ${a.passed?'ok':'bad'}">${fm(a.score)}/${a.max} · ${a.pct}%</span><span style="color:var(--mute);font-size:14px">${dtstr(+a.finished)} · ${Math.round((a.dur||0)/60)} мин</span>`:`<span class="badge">идёт с ${dtstr(+a.started)}</span>`}</summary>
-      <div class="in">${ans.map(x=>`<div class="qa"><div><b>${x.n}. ${esc(x.tp)}</b> · <span class="badge ${x.frac>=1?'ok':x.frac>0?'':'bad'}">${fm(x.pts)} б.</span></div><div>${esc(x.q)}</div><div><b>Ответ участника:</b> ${esc(x.given)}</div><div><b>Верный ответ:</b> ${esc(x.right)}</div>${x.sol?`<div style="color:var(--mute)">${esc(x.sol)}</div>`:''}</div>`).join('')||'<p>Ответов нет.</p>'}
+    $('#al').innerHTML=L.length?L.map(a=>{const u=U[a.uid]||{lname:'(удалён)'};const raw=typeof a.answers=='string'?(()=>{try{return JSON.parse(a.answers)}catch(e){return[]}})():(a.answers||[]);const pr=(raw.find(x=>x&&x.proc)||{}).proc,ans=raw.filter(x=>x&&!x.proc);
+      return`<details class="att"><summary><b>${esc(full(u))}</b><span class="badge">${esc(TRACK[u.track]||'')}</span><span>${ROMAN[a.round]} тур</span>${a.finished?`<span class="badge ${a.passed?'ok':'bad'}">${fm(a.score)}/${a.max} · ${a.pct}%</span><span style="color:var(--mute);font-size:14px">${dtstr(+a.finished)} · ${Math.round((a.dur||0)/60)} мин</span>`:`<span class="badge">идёт с ${dtstr(+a.started)}</span>`}${pr?`<span class="badge ${pr.v?'bad':'ok'}">${pr.v?'⚠ нарушений: '+pr.v+(pr.ended?' · завершён досрочно':''):'без нарушений'}</span>`:''}</summary>
+      <div class="in">${pr?procLog(pr):''}${ans.map(x=>`<div class="qa"><div><b>${x.n}. ${esc(x.tp)}</b> · <span class="badge ${x.frac>=1?'ok':x.frac>0?'':'bad'}">${fm(x.pts)} б.</span></div><div>${esc(x.q)}</div><div><b>Ответ участника:</b> ${esc(x.given)}</div><div><b>Верный ответ:</b> ${esc(x.right)}</div>${x.sol?`<div style="color:var(--mute)">${esc(x.sol)}</div>`:''}</div>`).join('')||'<p>Ответов нет.</p>'}
       <button class="btn soft sm" data-reset="${a.id}" style="margin-top:8px">Аннулировать попытку (разрешить пересдачу)</button></div></details>`}).join(''):'<p>Пока нет попыток.</p>';
     ac.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>op('resetAttempt',b.dataset.reset,'Аннулировать эту попытку? Участник сможет пройти тур заново (с теми же заданиями).'))}
   if(ADM.tab=='rev'){ac.innerHTML=D.reviews.length?D.reviews.sort((a,b)=>b.date-a.date).map(r=>`<div class="card" style="margin-bottom:12px;${r.hidden?'opacity:.55':''}"><div class="row" style="justify-content:space-between"><span class="stars">${'★'.repeat(r.stars)}</span><span style="color:var(--mute);font-size:14px">${esc(r.name)} · ${dtstr(+r.date)}${r.hidden?' · скрыт':''}</span></div><p>${esc(r.text)}</p><div class="row"><button class="btn soft sm" data-h="${r.id}" data-v="${r.hidden?1:0}">${r.hidden?'Показать':'Скрыть'}</button><button class="btn soft sm" data-dr="${r.id}" style="color:var(--bad)">Удалить</button></div></div>`).join(''):'<p>Отзывов нет.</p>';
@@ -3264,6 +3308,7 @@ function adminView(){const D=ADM.data,U=Object.fromEntries(D.users.map(u=>[u.id,
     $('#ecsv').onclick=()=>{const b=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='olimpiada-rezultaty.csv';document.body.appendChild(a);a.click();a.remove()};
     $('#ccsv').onclick=async()=>{try{await navigator.clipboard.writeText(csv);msg($('#em'),'CSV скопирован — вставьте его в таблицу.','ok')}catch(e){msg($('#em'),'Не удалось скопировать.')}}}
   keep(ac)}
+function procLog(pr){const L=(pr.log||[]);return`<div class="qa"><b>Протокол прокторинга</b> · полноэкранный режим: ${pr.fs?'да':'не поддерживается устройством'} · серьёзных нарушений: ${pr.v}${pr.ended?' (тур завершён автоматически)':''}${L.length?`<ul style="margin:6px 0 0;padding-left:20px">${L.map(x=>`<li><span style="color:var(--mute)">${new Date(+x.t).toLocaleTimeString('ru-RU')}</span> — ${SERIOUS[x.k]?'<b>':''}${esc(PK[x.k]||x.k)}${SERIOUS[x.k]?'</b>':''}${x.d?` (отсутствовал ${x.d} с)`:''}</li>`).join('')}</ul>`:'<div>Событий нет.</div>'}</div>`}
 function toCSV(D){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const fin=D.attempts.filter(a=>a.finished);const head=['Фамилия','Имя','Отчество','Категория','Организация','Город','Специальность','Курс','Стаж','E-mail','Телефон','Регистрация',...[1,2,3,4,5].flatMap(r=>[ROMAN[r]+' тур, баллы',ROMAN[r]+' тур, итог']),'Сумма'];
   const rows=D.users.map(u=>{const a=fin.filter(x=>x.uid==u.id);return[u.lname,u.fname,u.mname,TRACK[u.track],u.org,u.city,u.spec,u.course,u.exp,u.email,u.phone,dstr(+u.created),...[1,2,3,4,5].flatMap(r=>{const x=a.find(y=>y.round==r);return x?[x.score,x.passed?'пройден':'не пройден']:['','']}),a.reduce((s,x)=>s+(+x.score||0),0)]});
   return[head,...rows].map(r=>r.map(q).join(';')).join('\r\n')}
@@ -3271,7 +3316,7 @@ function drawQR(cv,text){const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRe
   try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),cell=Math.floor(cv.width/(n+8)),off=Math.floor((cv.width-cell*n)/2);g.fillStyle='#0b1257';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))g.fillRect(off+c*cell,off+r*cell,cell,cell)}catch(e){g.fillStyle='#d42c22';g.font='16px Inter';g.fillText('Ссылка слишком длинная',20,40)}}
 
 /* ---------- Маршрутизация ---------- */
-async function route(){clearInterval(tick);const h=location.hash.slice(1);
+async function route(){clearInterval(tick);const h=location.hash.slice(1);if(TOUR&&!TOUR.sending&&h!='tour'){pToast('Во время тура другие разделы недоступны. Чтобы выйти, завершите тур.');location.hash='tour';return}
   if(h=='tour'){if(!TOUR){if(ME){const open=ATT.find(a=>!a.finished&&eligible(ATT,a.round));if(open){await startTour(open.round);return}}location.hash='cabinet';return}nav();tourView();return}
   nav();if(h=='register')register();else if(h=='login')login();else if(h=='cabinet')await cabinet();else if(h=='result')result();else if(h=='rating')await rating();else if(h=='reviews')await reviews();else if(h=='rules')rules();else if(h=='admin')await admin();else await home();
   nav();if(h!='tour')scrollTo(0,0)}
