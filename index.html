@@ -285,6 +285,11 @@ footer{background:#eaf0ff;color:#2c3363;border-top:1px solid var(--line)}footer 
 
 :root.a-hc #atom{filter:invert(1) hue-rotate(180deg)}
 :root.a-fs1 header .wrap,:root.a-fs2 header .wrap{flex-wrap:wrap;padding-top:6px;padding-bottom:6px}:root.a-fs1 nav,:root.a-fs2 nav{flex-wrap:wrap;justify-content:flex-end}
+
+.authsec{padding:22px 0 0}.authc{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--pri);border-radius:18px;padding:16px 20px;box-shadow:0 6px 20px rgba(29,51,216,.06);margin:10px 0 18px}
+.authi{font-size:38px;flex:none}.authc small{display:block;color:var(--pri);font:700 12.5px Unbounded,sans-serif;text-transform:uppercase;letter-spacing:.04em}.authc b{display:block;font:700 19px Unbounded,Inter,sans-serif;margin:4px 0}.authc p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.45}
+.fauth{margin-top:12px!important;font-size:13.5px}
+:root.a-hc .authc{background:#000;border-color:#fff;color:#fff}
 @media(max-width:900px){.incg{grid-template-columns:minmax(0,1fr)}.a11yb{width:38px;height:38px;font-size:19px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -3350,7 +3355,7 @@ async function drawCert(id){await AWAIT_FONTS();const u=ME;if(!u)return null;con
   g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle=main;g.fillRect(0,0,W,40);g.fillRect(0,H-40,W,40);g.fillRect(0,0,40,H);g.fillRect(W-40,0,40,H);
   g.strokeStyle=main;g.lineWidth=3;g.strokeRect(64,64,W-128,H-128);
   for(let i=0;i<5;i++){g.strokeStyle=main;g.globalAlpha=.10+i*0.03;g.lineWidth=2;g.beginPath();g.arc(W-150,170,40+i*28,0,7);g.stroke()}g.globalAlpha=1;g.fillStyle='#ff3b30';g.beginPath();g.arc(W-150,170,22,0,7);g.fill();g.fillStyle=main;g.beginPath();g.arc(W-150+124*Math.cos(-.6),170+124*Math.sin(-.6),10,0,7);g.fill();
-  g.strokeStyle=main;g.globalAlpha=.25;g.lineWidth=3;g.beginPath();for(let x=110;x<W-110;x+=4)g.lineTo(x,H-130+Math.sin(x/38)*14);g.stroke();g.globalAlpha=1;
+  g.strokeStyle=main;g.globalAlpha=.25;g.lineWidth=3;g.beginPath();for(let x=110;x<W-110;x+=4)g.lineTo(x,H-92+Math.sin(x/38)*10);g.stroke();g.globalAlpha=1;
   if(kind=='grand'){g.fillStyle=main;g.strokeStyle=main;g.lineWidth=4;for(const sd of[-1,1]){const bx=sd<0?220:W-220;g.beginPath();for(let k=0;k<=20;k++){const y=860-k*22,x=bx-sd*Math.sin(k/20*Math.PI*0.9)*70;k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
     for(let k=1;k<=19;k++){const y=860-k*22,x=bx-sd*Math.sin(k/20*Math.PI*0.9)*70;for(const side of[-1,1]){g.save();g.translate(x+side*14,y);g.rotate(side*0.7-sd*0.2);g.beginPath();g.ellipse(0,0,20,8,0,0,7);g.fill();g.restore()}}}}
   g.textAlign='center';g.fillStyle=main;g.font='700 30px Unbounded,Inter,sans-serif';g.fillText(_T(859),W/2,170);
@@ -3367,8 +3372,8 @@ async function drawCert(id){await AWAIT_FONTS();const u=ME;if(!u)return null;con
   if(kind=='part'){g.font='italic 32px "STIX Two Text",Georgia,serif';g.fillStyle='#4b5175';wrapText(g,'«'+motiv(a.id)+'»',W/2,655+n*52+100,1300,42)}
   g.textAlign='left';g.fillStyle='#4b5175';g.font='500 26px Inter,sans-serif';const last=kind=='grand'?fin.reduce((m,x)=>Math.max(m,+x.finished),0):+a.finished;
   g.fillText(_T(876)+dstr(last),130,H-190);g.fillText('№ '+(kind=='grand'?'FZ-G-'+(hashStr(u.id)%1e6).toString().padStart(6,'0'):a.certNo||''),130,H-150);
-  g.textAlign='right';g.fillText(_T(877),W-130,H-150);g.strokeStyle='#4b5175';g.lineWidth=2;g.beginPath();g.moveTo(W-470,H-190);g.lineTo(W-130,H-190);g.stroke();
-  g.fillStyle=main;g.textAlign='right';g.font='600 22px Inter,sans-serif';g.fillText(_T(878)+TRACK[u.track],W-130,H-110);
+  g.strokeStyle='#4b5175';g.lineWidth=2;g.beginPath();g.moveTo(W-600,H-236);g.lineTo(W-130,H-236);g.stroke();g.textAlign='right';g.fillStyle=ink;g.font='700 32px Inter,sans-serif';g.fillText(AU('sig'),W-130,H-196);g.fillStyle='#4b5175';g.font='500 23px Inter,sans-serif';g.fillText(AU('role'),W-130,H-163);g.fillText(AU('uni'),W-130,H-133);
+  g.fillStyle=main;g.textAlign='left';g.font='600 22px Inter,sans-serif';g.fillText(_T(878)+TRACK[u.track],130,H-112);
   return cv}
 const CERTC={};
 async function certURL(id,scale){const cv=await drawCert(id);if(!cv)return null;const k=id+'|'+scale;if(CERTC[k])return CERTC[k];const c=document.createElement('canvas');c.width=cv.width*scale;c.height=cv.height*scale;c.getContext('2d').drawImage(cv,0,0,c.width,c.height);return CERTC[k]=c.toDataURL('image/jpeg',0.9)}
@@ -3508,6 +3513,13 @@ function dock(){if(document.getElementById('dock'))return;document.body.insertAd
 function dockUpd(){const d=document.getElementById('dock'),p=document.getElementById('prog');if(!d)return;const H=document.documentElement.scrollHeight-innerHeight,y=scrollY;
   d.classList.toggle('hide',location.hash=='#tour');d.querySelector('[data-d=top]').disabled=y<120;d.querySelector('[data-d=bottom]').disabled=y>=H-120;d.querySelector('[data-d=back]').disabled=history.length<2;if(p)p.style.width=(H>0?Math.min(100,y/H*100):0)+'%'}
 
+
+/* ---------- Олимпиада авторы ---------- */
+const AUT={kk:{h:'Олимпиада авторы',lbl:'Әзірлеуші (автор):',name:'Шинтемиров Абай Мырзатаевич',pos:'Абай атындағы Қазақ ұлттық педагогикалық университеті, Математика және физика факультеті, Математика, физика және информатиканы оқыту әдістемесі кафедрасының аға оқытушысы',sig:'А. М. Шинтемиров',role:'Олимпиада авторы, аға оқытушы',uni:'Абай атындағы ҚазҰПУ'},
+ ru:{h:'Автор олимпиады',lbl:'Разработчик (автор):',name:'Шинтемиров Абай Мырзатаевич',pos:'Старший преподаватель кафедры методики преподавания математики, физики и информатики, факультет математики и физики, Казахский национальный педагогический университет имени Абая',sig:'А. М. Шинтемиров',role:'Автор олимпиады, старший преподаватель',uni:'КазНПУ имени Абая'},
+ en:{h:'Olympiad author',lbl:'Developer (author):',name:'Abai Myrzatayevich Shintemirov',pos:'Senior Lecturer, Department of Methods of Teaching Mathematics, Physics and Computer Science, Faculty of Mathematics and Physics, Abai Kazakh National Pedagogical University',sig:'A. M. Shintemirov',role:'Olympiad author, Senior Lecturer',uni:'Abai Kazakh National Pedagogical University'}};
+const AU=k=>(AUT[LANG]||AUT.ru)[k];
+const authCard=()=>`<div class="authc"><span class="authi">🎓</span><div><small>${AU('h')}</small><b>${AU('name')}</b><p>${AU('pos')}</p></div></div>`;
 /* ---------- Қолжетімділік / инклюзия ---------- */
 const AXT={
 kk:{a11y:'Қолжетімділік',aTitle:'Қолжетімділік баптаулары',aSize:'Мәтін өлшемі',aHc:'Жоғары контраст',aDys:'Оқуға жеңіл қаріп (дислексия)',aStill:'Анимацияны тоқтату',aRuler:'Оқу сызғышы (жолды бөлектейді)',aQuiet:'Тыныш режим (безендірусіз, бәсең түстер)',aHideT:'Тур кезінде таймерді жасыру (соңғы 5 минутта көрінеді)',aNums:'Тапсырмадағы сандарды бөлектеу',aRead:'🔊 Бетті дауыстап оқу',aStop:'⏹ Тоқтату',aReset:'Бастапқы баптау',aNote:'Баптаулар осы құрылғыда сақталады. Оларды тур кезінде де өзгертуге болады — бұл прокторингке әсер етпейді.',aDone:'Дайын',
@@ -3610,12 +3622,14 @@ function axDecorate(h){const page=document.querySelector('#app .page');
     if(anchor)anchor.insertAdjacentHTML('beforebegin',`<div id="senbox" class="senbox">${inc?`<div class="msg info" style="margin:0 0 10px">${AX('incInfo')}</div>`:''}<label class="chk"><input type="checkbox" id="f-sen" ${inc||FV._sen?'checked':''} ${inc?'disabled':''}><span><b>♿ ${AX('senL')}</b><br><small style="color:var(--mute)">${AX('senS')}</small></span></label></div>`);
     const s=$('#f-sen');if(s)s.onchange=()=>{FV._sen=s.checked?1:0}}
   if(h=='rules'&&page&&!page.querySelector('.story')){const pg=page.querySelector('.pager');const html=`<h3>${AX('rIncH')}</h3><p>${AX('rInc')}</p><h3>${AX('story')}</h3>${storyHTML()}`;pg?pg.insertAdjacentHTML('beforebegin',html):page.insertAdjacentHTML('beforeend',html)}
+  if(h=='rules'&&page&&!page.querySelector('.authc')){const h1=page.querySelector('h1');if(h1)h1.insertAdjacentHTML('afterend',authCard())}
+  if(h=='home'&&!document.querySelector('.authsec')){const hero=document.querySelector('#app .hero');if(hero)hero.insertAdjacentHTML('afterend',`<section class="authsec"><div class="wrap">${authCard()}</div></section>`)}
   if(h=='rating'&&page&&!page.querySelector('.senleg')){const w=$('#rtw');if(w)w.insertAdjacentHTML('afterend',`<p class="senleg">${AX('senMark')}</p>`)}
   if(h=='home'&&!document.querySelector('.incsec')){const m=document.querySelector('.meet');if(m)m.insertAdjacentHTML('afterend',`<section class="sec incsec"><div class="wrap"><h2>${AX('homeInc')}</h2><p class="lead">${AX('homeIncL')}</p><div class="incg">${AX('hi').map(([e,t,d])=>`<div><span class="se">${e}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div><div class="row" style="margin-top:22px"><a class="btn" href="#register">${AX('homeIncB')}</a><button type="button" class="btn soft" id="axh">${AX('homeIncA')}</button></div></div></section>`);const b=$('#axh');if(b)b.onclick=axPanel}}
 let SRV2=!API_URL;
 function axInit(){if(document.getElementById('a11yb'))return;if(API_URL)API.stats().then(s=>{SRV2=+s.v>=2;if(SRV2&&location.hash=='#register'&&!ME)route()}).catch(()=>{});const lg=document.getElementById('lang');if(lg)lg.insertAdjacentHTML('beforebegin',`<button type="button" id="a11yb" class="a11yb" aria-label="${esc(AX('a11y'))}" title="${esc(AX('a11y'))}">♿</button>`);
   document.body.insertAdjacentHTML('afterbegin',`<a class="skip" href="#app" onclick="event.preventDefault();const a=document.getElementById('app');a.tabIndex=-1;a.focus()">${AX('skip')}</a>`);
-  const b=document.getElementById('a11yb');if(b)b.onclick=axPanel;axApply();addEventListener('hashchange',speakStop)}
+  const fc=document.querySelector('footer .wrap>div');if(fc)fc.insertAdjacentHTML('beforeend',`<p class="fauth"><b>${AU('lbl')}</b> ${AU('name')} — ${LANG=='kk'?AU('pos'):AU('pos').charAt(0).toLowerCase()+AU('pos').slice(1)}</p>`);const b=document.getElementById('a11yb');if(b)b.onclick=axPanel;axApply();addEventListener('hashchange',speakStop)}
 
 const motiv=id=>{const L=isSen(ME)?AX('motSen'):MOTIV;return L[hashStr(id)%L.length]};
 const boot=async d=>{applyStatic();dock();axInit();langChooser();if(d&&d.FV)FV=d.FV;if(d&&d.tour)window._hotTour=d.tour;await refreshMe();route()};
