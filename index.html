@@ -239,6 +239,53 @@ footer{background:#eaf0ff;color:#2c3363;border-top:1px solid var(--line)}footer 
 #dock.hide{display:none}
 @media(max-width:900px){.hero-ch{position:relative;right:auto;justify-content:flex-end;padding:0 20px;margin-top:-40px}.hero-ch .ch{width:110px}.gbub.small{margin-bottom:70px}.meetg{grid-template-columns:minmax(0,1fr)}.scrollcue{display:none}.guide .gch,.guide .ch{width:72px}#dock{flex-direction:row;right:10px;bottom:10px}#dock button{width:38px;height:38px}}
 @media (prefers-reduced-motion: reduce){.ch *,.ch,.scrollcue i{animation:none!important}}
+
+/* ===== қолжетімділік ===== */
+.a11yb{width:42px;height:42px;flex:none;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--pri);font-size:21px;cursor:pointer;display:grid;place-items:center;margin-left:6px}
+.a11yb.on{border-color:var(--pri);background:var(--tint)}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--pri);color:#fff;padding:10px 16px;border-radius:10px}.skip:focus{left:12px}
+:root.a-fs1 body{zoom:1.15}:root.a-fs2 body{zoom:1.32}
+.axg{display:grid;gap:9px}.axl{display:block;font-size:14px;margin-bottom:6px}
+.axsw{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:500}
+.axsw input{width:22px;height:22px;min-height:22px;accent-color:var(--pri);flex:none}
+.axsw:has(input:checked){border-color:var(--pri);background:var(--tint)}
+.ttsb{border:0;border-radius:999px;background:var(--tint);color:var(--pri);font:600 14px Inter,sans-serif;padding:4px 14px;cursor:pointer;min-height:32px;margin-left:auto}
+.timer.hid{font-size:22px;line-height:1.4}
+.vnote{font-size:14px;color:var(--mute);margin:8px 0 0}
+.numh{background:#fff1b8;padding:0 3px;border-radius:4px;font-weight:700}
+.emo{font-size:1.55em;margin-right:8px;vertical-align:-0.15em;line-height:1}
+.senbox{border:1.5px dashed var(--pri);border-radius:14px;padding:8px 14px;margin:10px 0;background:var(--tint)}
+.senm{font-size:15px}.senleg{font-size:14px;color:var(--mute);margin-top:10px}
+.story{list-style:none;padding:0;margin:14px 0;display:grid;gap:9px}
+.story li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.story .se{font-size:28px;flex:none;width:36px;text-align:center}.story .sn{width:26px;height:26px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.incsec{background:linear-gradient(180deg,#eefcf6,rgba(246,248,255,.6))}
+.incg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.incg>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 20px rgba(29,51,216,.06)}
+.incg .se{font-size:32px}.incg h3{margin:8px 0 4px}.incg p{margin:0;color:var(--mute);font-size:15px}
+.slr{display:flex;align-items:center;gap:8px}.slr input{flex:1}
+.slb{width:40px;height:40px;flex:none;border-radius:12px;border:1.5px solid var(--line);background:var(--tint);color:var(--pri);font:700 20px Inter,sans-serif;cursor:pointer;padding:0}
+#ruler{position:fixed;left:0;right:0;height:44px;top:40%;background:rgba(255,214,0,.16);border-top:2px solid rgba(255,160,0,.65);border-bottom:2px solid rgba(255,160,0,.65);pointer-events:none;z-index:70}
+:root.a-dys body,:root.a-dys input,:root.a-dys button,:root.a-dys select,:root.a-dys textarea,:root.a-dys h1,:root.a-dys h2,:root.a-dys h3{font-family:Lexend,Verdana,sans-serif!important}
+:root.a-dys body{letter-spacing:.03em;word-spacing:.14em}:root.a-dys p,:root.a-dys li,:root.a-dys .tq,:root.a-dys .gbub{line-height:1.85}
+:root.a-still *,:root.a-still *::before,:root.a-still *::after,:root.a-quiet *,:root.a-quiet *::before,:root.a-quiet *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+:root.a-quiet .hero-ch,:root.a-quiet .meet,:root.a-quiet .guide,:root.a-quiet #prog,:root.a-quiet .scrollcue,:root.a-quiet .hero h1::after,:root.a-quiet .emo{display:none!important}
+:root.a-quiet body{background:#f7f8fb}:root.a-quiet .hero,:root.a-quiet section.alt,:root.a-quiet .incsec{background:#f2f4f9}
+:root.a-quiet{--acc:#b4533e;--pri:#3a4a9a}
+:root.a-hc{--bg:#000;--ink:#fff;--mute:#f2f2f2;--line:#fff;--pri:#ffe600;--tint:#1a1a1a;--card:#000;--acc:#ffe600;--ok:#7CFC00;--bad:#ff8080;--band:#000;--deep:#000}
+:root.a-hc body{background:#000!important;color:#fff}
+:root.a-hc .hero,:root.a-hc section.alt,:root.a-hc .incsec,:root.a-hc header,:root.a-hc footer,:root.a-hc .mcard,:root.a-hc .incg>div,:root.a-hc .pg,:root.a-hc #dock,:root.a-hc .gbub,:root.a-hc .pills span,:root.a-hc .demo,:root.a-hc .a11yb,:root.a-hc .step,:root.a-hc .card,:root.a-hc .aud a,:root.a-hc .types div,:root.a-hc .lv,:root.a-hc .story li{background:#000!important;color:#fff!important;border:2px solid #fff!important;box-shadow:none!important}
+:root.a-hc .hero h1,:root.a-hc .hero p,:root.a-hc footer h3,:root.a-hc h1,:root.a-hc h2,:root.a-hc h3,:root.a-hc .stats b{color:#fff!important}
+:root.a-hc a{color:#ffe600}:root.a-hc .mcard::before,:root.a-hc .gbub::after,:root.a-hc .gbub::before{display:none}
+:root.a-hc .btn,:root.a-hc .seg button.on,:root.a-hc #dock button:hover,:root.a-hc .story .sn{background:#ffe600!important;color:#000!important}
+:root.a-hc .btn.soft,:root.a-hc .btn.ghost,:root.a-hc .ttsb,:root.a-hc .slb,:root.a-hc #dock button,:root.a-hc .pg i,:root.a-hc .seg button,:root.a-hc .opt{background:#000!important;color:#ffe600!important;border:2px solid #ffe600!important;box-shadow:none!important}
+:root.a-hc .opt.on{background:#ffe600!important;color:#000!important}
+:root.a-hc .numh{background:#ffe600;color:#000}:root.a-hc .msg.info,:root.a-hc .senbox{background:#000;border:2px solid #fff;color:#fff}
+:root.a-hc input,:root.a-hc select,:root.a-hc textarea{background:#000;color:#fff;border-color:#fff}
+
+:root.a-hc #atom{filter:invert(1) hue-rotate(180deg)}
+:root.a-fs1 header .wrap,:root.a-fs2 header .wrap{flex-wrap:wrap;padding-top:6px;padding-bottom:6px}:root.a-fs1 nav,:root.a-fs2 nav{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:900px){.incg{grid-template-columns:minmax(0,1fr)}.a11yb{width:38px;height:38px;font-size:19px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2592,10 +2639,11 @@ function fitCv(cv,h){const W=cv.clientWidth||600,d=devicePixelRatio||1;if(cv.wid
 let LOOPS=new Set();
 function mountSim(host,spec,saved,onChange){
   const v={};spec.ctr.forEach(c=>v[c[0]]=saved&&saved[c[0]]!=null?saved[c[0]]:c[5]);const st={shots:saved&&saved._shots||0,t0:0,run:false};
-  host.innerHTML=_T(0,[spec.h,spec.ctr.map(c=>`<div><label for="sl_${c[0]}">${c[1]}<output id="so_${c[0]}"></output></label><input type="range" id="sl_${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${v[c[0]]}"></div>`).join(''),spec.btn?`<div style="display:flex;align-items:flex-end"><button class="btn pri" id="simbtn" type="button">${spec.btn.label}</button></div>`:'',spec.readout?'<div class="ro" id="sro"></div>':'']);
+  host.innerHTML=_T(0,[spec.h,spec.ctr.map(c=>`<div><label for="sl_${c[0]}">${c[1]}<output id="so_${c[0]}"></output></label><div class="slr"><button type="button" class="slb" data-sl="${c[0]}" data-dir="-1" aria-label="−">−</button><input type="range" id="sl_${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${v[c[0]]}"><button type="button" class="slb" data-sl="${c[0]}" data-dir="1" aria-label="+">+</button></div></div>`).join(''),spec.btn?`<div style="display:flex;align-items:flex-end"><button class="btn pri" id="simbtn" type="button">${spec.btn.label}</button></div>`:'',spec.readout?'<div class="ro" id="sro"></div>':'']);
   const cv=host.querySelector('canvas'),C=COLS();
   const out=()=>{spec.ctr.forEach(c=>host.querySelector('#so_'+c[0]).textContent=fm(v[c[0]])+(c[6]?' '+c[6]:''));if(spec.readout)host.querySelector('#sro').innerHTML=spec.readout(v,st);const b=host.querySelector('#simbtn');if(b&&spec.btn.max){b.textContent=`${spec.btn.label} (${spec.btn.max-st.shots})`;b.disabled=st.shots>=spec.btn.max}};
   spec.ctr.forEach(c=>host.querySelector('#sl_'+c[0]).addEventListener('input',e=>{v[c[0]]=+e.target.value;st.run=false;out();onChange&&onChange({...v,_shots:st.shots})}));
+  host.querySelectorAll('.slb').forEach(bt=>bt.onclick=()=>{const el=host.querySelector('#sl_'+bt.dataset.sl);const sp=+el.step||1;el.value=Math.min(+el.max,Math.max(+el.min,+(+el.value+(+bt.dataset.dir)*sp).toFixed(6)));el.dispatchEvent(new Event('input'))});
   const b=host.querySelector('#simbtn');if(b)b.onclick=()=>{if(spec.btn.max&&st.shots>=spec.btn.max)return;st.shots++;st.run=true;st.t0=performance.now();st.fired={...v};out();onChange&&onChange({...v,_shots:st.shots})};
   out();let last=performance.now();
   const loop=now=>{if(!cv.isConnected){LOOPS.delete(loop);return}const[g,W]=fitCv(cv,spec.h);const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -2967,6 +3015,86 @@ add({tch:5},()=>{const p=pk([[_T(669),6400,10],[_T(670),3400,3.7],[_T(671),1740,
 add({tch:5},()=>{const mu=pk([0.3,0.4,0.5,0.6]);return N(_T(666),_T(674,[fm(mu)]),Math.atan(1/(2*mu))/deg,'°',`tg α = 1/(2μ)`)});
 add({tch:5},()=>{const v=pk([10,15,20]),h=pk([10,20,30,45]);return N(_T(386),_T(675,[h,v,G10]),v/10*Math.sqrt(v*v+20*h),_T(46),`L_max = (v/g)√(v² + 2gh)`)});
 
+/* ================= Инклюзивті трек «Ашық әлем» (inc) ================= */
+const I3=(k,r,e)=>LANG=='kk'?k:LANG=='en'?e:r;
+const EM=s=>`<span class="emo">${s}</span>`;
+const IU={cm:I3('см','см','cm'),m:I3('м','м','m'),g:I3('г','г','g'),min:I3('мин','мин','min'),s:I3('с','с','s'),km:I3('км','км','km'),C:'°C',V:I3('В','В','V')};
+const ITP={obs:I3('Бақылау','Наблюдение','Observation'),meas:I3('Өлшеу','Измерение','Measurement'),units:I3('Бірліктер','Единицы','Units'),mot:I3('Қозғалыс және күш','Движение и сила','Motion and force'),heat:I3('Жылу','Тепло','Heat'),light:I3('Жарық және дыбыс','Свет и звук','Light and sound'),el:I3('Электр','Электричество','Electricity'),mag:I3('Магнит','Магнит','Magnets'),mat:I3('Заттар','Вещества','Materials')};
+/* ---- I тур: айналадағы құбылыстар ---- */
+add({inc:1},()=>{const sink=[['🪨',I3('тас','камень','stone')],['🔑',I3('темір кілт','железный ключ','iron key')],['🔩',I3('темір бұранда','железный болт','iron bolt')],['🪙',I3('тиын','монета','coin')]];
+  const fl=[['🪵',I3('ағаш кесегі','деревянный брусок','wooden block')],['🦆',I3('резеңке үйрек','резиновая уточка','rubber duck')],['🍃',I3('жапырақ','лист','leaf')],['🏐',I3('доп','мяч','ball')],['🍾',I3('бос пластик бөтелке','пустая пластиковая бутылка','empty plastic bottle')]];
+  const inv=rnd()<0.5;const c=pk(inv?fl:sink),w=pickN(inv?sink:fl,3);const f=x=>x[0]+' '+x[1];
+  return M(ITP.mat,EM('💧')+(inv?I3('Қай зат су бетінде қалқып жүреді?','Какой предмет плавает на поверхности воды?','Which object floats on water?'):I3('Қай зат суға батады?','Какой предмет тонет в воде?','Which object sinks in water?')),[f(c),...w.map(f)],inv?I3('Ағаш, резеңке, ауасы бар бөтелке судан жеңіл — қалқиды.','Дерево, резина, бутылка с воздухом легче воды — плавают.','Wood, rubber and a bottle full of air are lighter than water, so they float.'):I3('Темір мен тас судан ауыр — батады.','Железо и камень тяжелее воды — тонут.','Iron and stone are heavier than water, so they sink.'))});
+add({inc:1},()=>{const Q=[[I3('Ұзындық','Длину','Length'),I3('метрмен (м)','в метрах (м)','in metres (m)')],[I3('Масса','Массу','Mass'),I3('килограммен (кг)','в килограммах (кг)','in kilograms (kg)')],[I3('Уақыт','Время','Time'),I3('секундпен (с)','в секундах (с)','in seconds (s)')],[I3('Температура','Температуру','Temperature'),I3('градуспен (°C)','в градусах (°C)','in degrees (°C)')]];
+  const c=pk(Q);return M(ITP.units,EM('📐')+I3(c[0]+' немен өлшенеді?',c[0]+' измеряют…','How is '+c[0].toLowerCase()+' measured?'),[c[1],...Q.filter(x=>x!==c).map(x=>x[1])],c[0]+' — '+c[1])});
+add({inc:1},()=>{const Q=[[I3('уақытты','время','time'),'⏱ '+I3('секундомер','секундомер','stopwatch')],[I3('массаны','массу','mass'),'⚖️ '+I3('таразы','весы','scales')],[I3('ұзындықты','длину','length'),'📏 '+I3('сызғыш','линейка','ruler')],[I3('температураны','температуру','temperature'),'🌡 '+I3('термометр','термометр','thermometer')]];
+  const c=pk(Q);return M(ITP.meas,I3('Қай құрал '+c[0]+' өлшейді?','Какой прибор измеряет '+c[0]+'?','Which instrument measures '+c[0]+'?'),[c[1],...Q.filter(x=>x!==c).map(x=>x[1])],c[1])});
+add({inc:1},()=>{const it=keepOrder([['🪶',I3('қауырсын','пёрышко','feather')],['🍎',I3('алма','яблоко','apple')],['📚',I3('кітаптар','стопка книг','pile of books')],['🚲',I3('велосипед','велосипед','bicycle')],['🚗',I3('автокөлік','автомобиль','car')]],4);
+  return{type:'order',tp:ITP.mat,q:I3('Заттарды <b>жеңілден ауырға</b> қарай орналастыр. ↑ және ↓ батырмаларын қолдан.','Расставь предметы <b>от лёгкого к тяжёлому</b>. Используй кнопки ↑ и ↓.','Put the objects in order <b>from lightest to heaviest</b>. Use the ↑ and ↓ buttons.'),opts:it.map(x=>x[0]+' '+x[1]),sol:it.map(x=>x[1]).join(' → ')}});
+add({inc:1},()=>{const p=pickN([['⏱ '+I3('секундомер','секундомер','stopwatch'),I3('уақыт','время','time')],['⚖️ '+I3('таразы','весы','scales'),I3('масса','масса','mass')],['📏 '+I3('сызғыш','линейка','ruler'),I3('ұзындық','длина','length')],['🌡 '+I3('термометр','термометр','thermometer'),I3('температура','температура','temperature')]],3);
+  return{type:'match',tp:ITP.meas,q:I3('Әр құралға ол өлшейтін шаманы таңда.','Выбери для каждого прибора величину, которую он измеряет.','Choose what each instrument measures.'),opts:p,sol:p.map(x=>x.join(' — ')).join('; ')}});
+add({inc:1},()=>{const Q=[['🧊 '+I3('Мұзды жылы бөлмеге қойдық. Мұз…','Лёд положили в тёплую комнату. Лёд…','We put ice in a warm room. The ice…'),I3('ериді','тает','melts')],['💧 '+I3('Суды мұздатқышқа қойдық. Су…','Воду поставили в морозилку. Вода…','We put water in the freezer. The water…'),I3('қатады','замерзает','freezes')],['♨️ '+I3('Шәйнектегі су қайнап жатыр. Су…','Вода в чайнике кипит. Вода…','The water in the kettle is boiling. The water…'),I3('буға айналады','превращается в пар','turns into steam')],['🪟 '+I3('Ыстық бу суық әйнекке тиді. Бу…','Горячий пар попал на холодное стекло. Пар…','Hot steam touched a cold window. The steam…'),I3('су тамшыларына айналады','превращается в капли воды','turns into water drops')]];
+  const c=pk(Q);return M(ITP.heat,c[0],[c[1],...Q.filter(x=>x!==c).map(x=>x[1])],c[0].replace('…','')+' '+c[1]+'.')});
+add({inc:1},()=>{const Q=[['1 '+IU.m,IU.cm,100],['1 '+I3('кг','кг','kg'),IU.g,1000],['1 '+I3('сағ','ч','h'),IU.min,60],['1 '+IU.min,IU.s,60],['1 '+IU.km,IU.m,1000]];const c=pk(Q);
+  return N(ITP.units,EM('🔁')+I3(c[0]+' — неше '+c[1]+'?','Сколько '+c[1]+' в '+c[0]+'?','How many '+c[1]+' are in '+c[0]+'?'),c[2],c[1],c[0]+' = '+c[2]+' '+c[1])});
+add({inc:1},()=>{const y=[['☀️',I3('Күн','Солнце','the Sun')],['💡',I3('жанып тұрған шам','горящая лампочка','a glowing light bulb')],['🕯',I3('жанып тұрған балауыз шам','горящая свеча','a burning candle')],['🔥',I3('от','костёр','a campfire')]],n=[['🌙',I3('Ай','Луна','the Moon')],['🪞',I3('айна','зеркало','a mirror')],['🌍',I3('Жер','Земля','the Earth')],['📘',I3('кітап','книга','a book')]];
+  const c=pk(y);const f=x=>x[0]+' '+x[1];return M(ITP.light,I3('Қайсысы <b>өзі</b> жарық шығарады?','Что <b>само</b> излучает свет?','Which one gives off light <b>by itself</b>?'),[f(c),...pickN(n,3).map(f)],I3('Ай мен айна жарықты тек шағылыстырады.','Луна и зеркало свет только отражают.','The Moon and a mirror only reflect light.'))});
+/* ---- II тур: өлшеу және бірліктер ---- */
+add({inc:2},()=>{const n=ri(3,9);const W=380,sc=32,x0=22;let t='';for(let k=0;k<=10;k++){t+=`<path d="M${x0+k*sc} 70v-${k%5?12:20}" stroke="#0d1233" stroke-width="2"/><text x="${x0+k*sc}" y="90" font-size="13" text-anchor="middle" fill="#0d1233">${k}</text>`;if(k<10)t+=`<path d="M${x0+k*sc+sc/2} 70v-7" stroke="#0d1233"/>`}
+  const fig=`<svg viewBox="0 0 ${W} 100" style="max-width:420px" role="img" aria-label="${I3('Сызғыш пен қарындаш','Линейка и карандаш','Ruler and pencil')}"><rect x="6" y="50" width="${W-12}" height="46" rx="6" fill="#ffe8a3" stroke="#d1a21c"/>${t}<rect x="${x0}" y="22" width="${n*sc-14}" height="18" fill="#ffb020" stroke="#9a6400"/><path d="M${x0+n*sc-14} 22l14 9l-14 9z" fill="#f7d2b6" stroke="#9a6400"/><path d="M${x0+n*sc} 31l-5 -3v6z" fill="#333"/></svg>`;
+  return{type:'num',tp:ITP.meas,q:I3('Қарындаштың ұзындығы неше сантиметр?','Какой длины карандаш (в сантиметрах)?','How long is the pencil, in centimetres?'),fig:fig,a:n,unit:IU.cm,sol:I3('Қарындаш 0-ден '+n+'-ге дейін жатыр.','Карандаш лежит от 0 до '+n+'.','The pencil goes from 0 to '+n+'.')}});
+add({inc:2},()=>{const T=pk([12,16,18,22,24,26,28,32,34]);const y=v=>190-v*4;let s='';for(let v=0;v<=40;v+=2){s+=`<path d="M70 ${y(v)}h${v%10?8:14}" stroke="#0d1233" stroke-width="${v%10?1:2}"/>`+(v%10?'':`<text x="90" y="${y(v)+5}" font-size="14" fill="#0d1233">${v}</text>`)}
+  const fig=`<svg viewBox="0 0 160 240" style="max-width:170px" role="img" aria-label="${I3('Термометр','Термометр','Thermometer')}"><rect x="50" y="10" width="20" height="190" rx="10" fill="#fff" stroke="#0d1233" stroke-width="2"/><circle cx="60" cy="212" r="18" fill="#e5383b" stroke="#0d1233" stroke-width="2"/><rect x="55" y="${y(T)}" width="10" height="${205-y(T)}" fill="#e5383b"/>${s}<text x="112" y="30" font-size="15" fill="#0d1233">°C</text></svg>`;
+  return{type:'num',tp:ITP.meas,q:I3('Термометр қанша градус көрсетіп тұр?','Сколько градусов показывает термометр?','What temperature does the thermometer show?'),fig:fig,a:T,unit:'°C',sol:I3('Бір кіші бөлік — 2 °C. Қызыл баған '+T+' белгісінде.','Одно маленькое деление — 2 °C. Красный столбик на отметке '+T+'.','One small mark is 2 °C. The red column stops at '+T+'.')}});
+add({inc:2},()=>{const a=ri(2,9);return N(ITP.units,EM('📏')+I3(a+' м — неше сантиметр?','Сколько сантиметров в '+a+' м?','How many centimetres are in '+a+' m?'),a*100,IU.cm,I3('1 м = 100 см, '+a+' · 100 = '+a*100,'1 м = 100 см, '+a+' · 100 = '+a*100,'1 m = 100 cm, '+a+' · 100 = '+a*100))});
+add({inc:2},()=>{const a=ri(2,5);return N(ITP.units,EM('⏱')+I3(a+' минут — неше секунд?','Сколько секунд в '+a+' минутах?','How many seconds are in '+a+' minutes?'),a*60,IU.s,I3('1 мин = 60 с, ','1 мин = 60 с, ','1 min = 60 s, ')+a+' · 60 = '+a*60)});
+add({inc:2},()=>{const P=[['1 '+IU.m,'90 '+IU.cm],['1 '+I3('кг','кг','kg'),'900 '+IU.g],['1 '+I3('сағ','ч','h'),'50 '+IU.min],['1 '+IU.km,'800 '+IU.m]];const c=pk(P);
+  return M(ITP.units,I3('Қайсысы көп?','Что больше?','Which is more?')+` <b>${c[0]}</b> ${I3('әлде','или','or')} <b>${c[1]}</b>`,[c[0],c[1],I3('Екеуі тең','Они равны','They are equal'),I3('Салыстыруға болмайды','Сравнить нельзя','They cannot be compared')],c[0]+' > '+c[1])});
+add({inc:2},()=>{const S=rnd()<0.5?['1 '+I3('мм','мм','mm'),'1 '+IU.cm,'1 '+IU.m,'1 '+IU.km]:['1 '+IU.g,'1 '+I3('кг','кг','kg'),'1 '+I3('т','т','t')];
+  return{type:'order',tp:ITP.units,q:I3('<b>Кішіден үлкенге</b> қарай орналастыр.','Расставь <b>от меньшего к большему</b>.','Put them in order <b>from smallest to largest</b>.'),opts:S,sol:S.join(' < ')}});
+add({inc:2},()=>{const d=pk([30,35,40,45,50]);return N(ITP.meas,EM('🕘')+I3('Сабақ 9:00-де басталып, 9:'+d+'-те бітті. Сабақ неше минутқа созылды?','Урок начался в 9:00 и закончился в 9:'+d+'. Сколько минут длился урок?','A lesson started at 9:00 and ended at 9:'+d+'. How many minutes long was it?'),d,IU.min,'9:'+d+' − 9:00 = '+d+' '+IU.min)});
+add({inc:2},()=>{const n=ri(2,5),m=pk([100,150,200]);return N(ITP.meas,EM('🍎'.repeat(n))+I3('Себетте '+n+' алма бар. Әр алманың массасы '+m+' г. Барлық алманың массасы неше грамм?','В корзине '+n+' яблока. Масса каждого — '+m+' г. Какова масса всех яблок?','There are '+n+' apples in a basket. Each one has a mass of '+m+' g. What is the mass of all the apples?'),n*m,IU.g,n+' · '+m+' = '+n*m+' '+IU.g)});
+add({inc:2},()=>{const p=pickN([[I3('метр','метр','metre'),I3('м','м','m')],[I3('килограмм','килограмм','kilogram'),I3('кг','кг','kg')],[I3('секунд','секунда','second'),I3('с','с','s')],[I3('градус Цельсий','градус Цельсия','degree Celsius'),'°C']],3);
+  return{type:'match',tp:ITP.units,q:I3('Бірліктің атауы мен белгісін сәйкестендір.','Сопоставь название единицы и её обозначение.','Match each unit with its symbol.'),opts:p,sol:p.map(x=>x.join(' — ')).join('; ')}});
+/* ---- III тур: қозғалыс және күш ---- */
+add({inc:3},()=>M(ITP.mot,EM('⚽')+I3('Допты жоғары лақтырдық. Ол неге қайта жерге түседі?','Мяч подбросили вверх. Почему он падает обратно?','We threw a ball up. Why does it fall back down?'),[I3('Жер оны өзіне тартады','Земля притягивает его','The Earth pulls it down'),I3('Жел итереді','Его толкает ветер','The wind pushes it'),I3('Доп шаршайды','Мяч устаёт','The ball gets tired'),I3('Ауа оны жабыстырады','Воздух его приклеивает','The air sticks to it')],I3('Бұл — тартылыс күші.','Это сила тяжести.','This is the force of gravity.')));
+add({inc:3},()=>M(ITP.mot,EM('🛷')+I3('Қай бетпен шана ең жеңіл сырғанайды?','По какой поверхности санки скользят легче всего?','On which surface does a sled slide most easily?'),['🧊 '+I3('мұз','лёд','ice'),'🏖 '+I3('құм','песок','sand'),'🛣 '+I3('асфальт','асфальт','asphalt'),'🌱 '+I3('шөп','трава','grass')],I3('Мұзда үйкеліс аз.','На льду трение маленькое.','There is very little friction on ice.')));
+add({inc:3},()=>{const t=pk([2,3,4]),v=pk([5,10,15]);return N(ITP.mot,EM('🚴')+I3('Велосипедші '+t+' сағатта '+v*t+' км жүрді. Ол 1 сағатта неше км жүрді?','Велосипедист за '+t+' ч проехал '+v*t+' км. Сколько км он проезжал за 1 ч?','A cyclist rode '+v*t+' km in '+t+' hours. How many km did they ride in 1 hour?'),v,IU.km,v*t+' : '+t+' = '+v)});
+add({inc:3},()=>{const c=pk([[200,20,400],[100,30,300],[300,10,100],[200,15,300],[100,40,200]]);const x2=c[0]*c[1]/c[2];
+  return{type:'sim',tp:ITP.mot,q:EM('⚖️')+I3('Иінтіректі теңестір. Сол жақта: '+c[0]+' г жүк, тіректен '+c[1]+' см жерде. Оң жақтағы '+c[2]+' г жүкті жүгірткімен (немесе − / + батырмаларымен) жылжыт. Сосын «Тексеру» батырмасын бас.','Уравновесь рычаг. Слева груз '+c[0]+' г на расстоянии '+c[1]+' см от опоры. Передвинь правый груз '+c[2]+' г ползунком (или кнопками − / +).','Balance the lever. On the left there is a '+c[0]+' g weight '+c[1]+' cm from the pivot. Move the '+c[2]+' g weight on the right with the slider (or the − / + buttons).'),sim:SIMF.lever(c[0],c[1],c[2]),chk:v=>Math.abs(v.x-x2)<=1,ans:v=>fm(v.x)+' '+IU.cm,right:fm(x2)+' '+IU.cm,sol:c[0]+' · '+c[1]+' = '+c[2]+' · '+x2}});
+add({inc:3},()=>{const y=['🔩 '+I3('темір шеге','железный гвоздь','iron nail'),'📎 '+I3('болат қыстырғыш','стальная скрепка','steel paper clip')],n=['✏️ '+I3('ағаш қарындаш','деревянный карандаш','wooden pencil'),'🥛 '+I3('шыны стақан','стеклянный стакан','glass cup'),'📄 '+I3('қағаз','бумага','paper'),'🥄 '+I3('пластик қасық','пластиковая ложка','plastic spoon'),'🧽 '+I3('өшіргіш','ластик','eraser')];
+  return M(ITP.mag,EM('🧲')+I3('Магнит нені тартады?','Что притягивает магнит?','What does a magnet attract?'),[pk(y),...pickN(n,3)],I3('Магнит темір мен болатты тартады.','Магнит притягивает железо и сталь.','A magnet attracts iron and steel.'))});
+add({inc:3},()=>{const it=keepOrder([['🐌',I3('ұлу','улитка','snail')],['🚶',I3('жаяу адам','пешеход','person walking')],['🚲',I3('велосипед','велосипед','bicycle')],['🚗',I3('автокөлік','автомобиль','car')],['✈️',I3('ұшақ','самолёт','plane')]],4);
+  return{type:'order',tp:ITP.mot,q:I3('<b>Баяудан жылдамға</b> қарай орналастыр.','Расставь <b>от медленного к быстрому</b>.','Put them in order <b>from slowest to fastest</b>.'),opts:it.map(x=>x[0]+' '+x[1]),sol:it.map(x=>x[1]).join(' → ')}});
+add({inc:3},()=>{const p=pickN([[I3('Тартылыс күші','Сила тяжести','Gravity'),'🍎 '+I3('алма ағаштан түседі','яблоко падает с дерева','an apple falls from a tree')],[I3('Үйкеліс күші','Сила трения','Friction'),'🛑 '+I3('доп шөпте тоқтайды','мяч останавливается на траве','a ball stops on the grass')],[I3('Серпімділік күші','Сила упругости','Elastic force'),'🏹 '+I3('созылған резеңке тартылады','растянутая резинка сжимается','a stretched rubber band pulls back')],[I3('Магнит күші','Магнитная сила','Magnetic force'),'🧲 '+I3('шеге магнитке жабысады','гвоздь прилипает к магниту','a nail sticks to a magnet')]],3);
+  return{type:'match',tp:ITP.mot,q:I3('Күшке мысал таңда.','Подбери пример к каждой силе.','Choose an example for each force.'),opts:p,sol:p.map(x=>x.join(' — ')).join('; ')}});
+add({inc:3},()=>M(ITP.mot,EM('🛒')+I3('Арбаны бұрынғыдан қаттырақ итерсек, ол…','Если толкнуть тележку сильнее, чем раньше, она…','If we push a cart harder than before, it…'),[I3('жылдамырақ қозғалады','поедет быстрее','moves faster'),I3('баяуырақ қозғалады','поедет медленнее','moves slower'),I3('орнынан қозғалмайды','не сдвинется','does not move'),I3('кері жүреді','поедет назад','moves backwards')],I3('Күш үлкен болса, жылдамдық тез өседі.','Чем больше сила, тем быстрее растёт скорость.','A bigger force makes the speed grow faster.')));
+add({inc:3},()=>{const v=pk([0.5,1]);return{type:'video',tp:ITP.mot,q:I3('Арба 2 метр жолды бірқалыпты жүреді. Бейнедегі уақытқа қара: арба бүкіл жолды неше секундта жүрді?','Тележка равномерно проезжает 2 метра. Посмотри на время в видео: за сколько секунд она проехала весь путь?','A cart moves 2 metres at a steady speed. Look at the time in the video: how many seconds did it take?'),video:VIDF.uniform(v,2),a:2/v,unit:IU.s,tolA:0.4,sol:I3('Жол 2 м, жылдамдық '+fm(v)+' м/с, уақыт '+fm(2/v)+' с.','Путь 2 м, скорость '+fm(v)+' м/с, время '+fm(2/v)+' с.','Distance 2 m, speed '+fm(v)+' m/s, time '+fm(2/v)+' s.')}});
+/* ---- IV тур: жылу, жарық, дыбыс ---- */
+add({inc:4},()=>M(ITP.heat,EM('☕')+I3('Ыстық шайға қасық салдық. Қай қасық ең тез қызады?','В горячий чай положили ложку. Какая ложка нагреется быстрее всех?','We put a spoon in hot tea. Which spoon heats up fastest?'),['🥄 '+I3('металл қасық','металлическая','a metal spoon'),'🪵 '+I3('ағаш қасық','деревянная','a wooden spoon'),'🧃 '+I3('пластик қасық','пластиковая','a plastic spoon'),I3('Бәрі бірдей қызады','Все нагреются одинаково','They all heat up the same')],I3('Металл жылуды жақсы өткізеді.','Металл хорошо проводит тепло.','Metal conducts heat well.')));
+add({inc:4},()=>{const y=['🪟 '+I3('шыны терезе','оконное стекло','a glass window'),'💧 '+I3('таза су','чистая вода','clean water')],n=['🧱 '+I3('кірпіш қабырға','кирпичная стена','a brick wall'),'🚪 '+I3('ағаш есік','деревянная дверь','a wooden door'),'📕 '+I3('кітап','книга','a book'),'🍳 '+I3('темір таба','железная сковорода','an iron pan')];
+  return M(ITP.light,EM('🔦')+I3('Жарық қайсысы арқылы өтеді?','Через что проходит свет?','Which one lets light through?'),[pk(y),...pickN(n,3)],I3('Мөлдір заттар жарықты өткізеді.','Прозрачные вещества пропускают свет.','Transparent materials let light through.'))});
+add({inc:4},()=>M(ITP.light,EM('⛈')+I3('Найзағай кезінде алдымен жарқылды көреміз, сосын күркіреуді естиміз. Неге?','Во время грозы мы сначала видим вспышку, а потом слышим гром. Почему?','In a thunderstorm we see the flash first and hear the thunder later. Why?'),[I3('Жарық дыбыстан әлдеқайда жылдам','Свет намного быстрее звука','Light is much faster than sound'),I3('Дыбыс жарықтан жылдам','Звук быстрее света','Sound is faster than light'),I3('Жарқыл ертерек болады','Вспышка происходит раньше','The flash happens earlier'),I3('Құлақ көзден нашар','Уши хуже глаз','Ears are worse than eyes')],I3('Жарық бірден жетеді, ал дыбыс 1 км-ді шамамен 3 секундта жүреді.','Свет доходит мгновенно, а звук проходит 1 км примерно за 3 секунды.','Light arrives almost instantly; sound needs about 3 seconds for 1 km.')));
+add({inc:4},()=>M(ITP.light,EM('🌳')+I3('Көлеңке қашан пайда болады?','Когда появляется тень?','When does a shadow appear?'),[I3('Жарықтың жолында мөлдір емес зат тұрғанда','Когда на пути света стоит непрозрачный предмет','When something that is not see-through blocks the light'),I3('Түнде шам жоқта','Ночью без света','At night with no light'),I3('Жарық мөлдір шыныдан өткенде','Когда свет проходит через стекло','When light passes through glass'),I3('Тек жаңбыр жауғанда','Только во время дождя','Only when it rains')],I3('Зат жарықты тосады — артында көлеңке қалады.','Предмет загораживает свет — за ним остаётся тень.','The object blocks the light and leaves a shadow behind it.')));
+add({inc:4},()=>{const t1=ri(2,8),d=ri(3,9);return N(ITP.heat,EM('🌡')+I3('Таңертең ауа +'+t1+' °C болды, түсте +'+(t1+d)+' °C. Ауа неше градусқа жылыды?','Утром было +'+t1+' °C, днём +'+(t1+d)+' °C. На сколько градусов потеплело?','In the morning it was +'+t1+' °C, at noon +'+(t1+d)+' °C. By how many degrees did it get warmer?'),d,'°C',(t1+d)+' − '+t1+' = '+d)});
+add({inc:4},()=>{const S=['🧊 '+I3('мұз','лёд','ice'),'🏠 '+I3('бөлмедегі ауа','воздух в комнате','air in a room'),'🧍 '+I3('адам денесі','тело человека','the human body'),'♨️ '+I3('қайнаған су','кипяток','boiling water')];
+  return{type:'order',tp:ITP.heat,q:I3('<b>Суықтан ыстыққа</b> қарай орналастыр.','Расставь <b>от холодного к горячему</b>.','Put them in order <b>from coldest to hottest</b>.'),opts:S,sol:'0 °C → ~20 °C → ~36,6 °C → 100 °C'}});
+add({inc:4},()=>{const p=[['👁 '+I3('көз','глаза','eyes'),I3('жарық','свет','light')],['👂 '+I3('құлақ','уши','ears'),I3('дыбыс','звук','sound')],['✋ '+I3('тері','кожа','skin'),I3('жылу','тепло','warmth')]];
+  return{type:'match',tp:ITP.light,q:I3('Сезім мүшесі нені сезеді?','Что воспринимает каждый орган чувств?','What does each sense organ detect?'),opts:p,sol:p.map(x=>x.join(' — ')).join('; ')}});
+add({inc:4},()=>M(ITP.light,EM('🪞')+I3('Айна жарықпен не істейді?','Что зеркало делает со светом?','What does a mirror do with light?'),[I3('Шағылыстырады','Отражает','Reflects it'),I3('Жұтып қояды','Поглощает','Absorbs it'),I3('Өзі шығарады','Само излучает','Makes its own light'),I3('Ештеңе істемейді','Ничего не делает','Does nothing')],I3('Айна жарықты кері қайтарады.','Зеркало отражает свет.','A mirror reflects light back.')));
+add({inc:4},()=>M(ITP.light,EM('🔔')+I3('Дыбыс қайда <b>таралмайды</b>?','Где звук <b>не распространяется</b>?','Where can sound <b>not</b> travel?'),[I3('Ғарыштағы бос кеңістікте','В пустом космосе','In empty outer space'),I3('Ауада','В воздухе','In air'),I3('Суда','В воде','In water'),I3('Ағашта','В дереве','Through wood')],I3('Дыбысқа ауа, су немесе қатты зат керек.','Звуку нужен воздух, вода или твёрдое тело.','Sound needs air, water or a solid to travel.')));
+/* ---- V тур: электр және магнит ---- */
+add({inc:5},()=>M(ITP.el,EM('🔌')+I3('Қай зат электр тогын жақсы өткізеді?','Что хорошо проводит электрический ток?','Which material conducts electricity well?'),['🟠 '+I3('мыс сым','медная проволока','copper wire'),'⚫ '+I3('резеңке','резина','rubber'),'🪵 '+I3('құрғақ ағаш','сухое дерево','dry wood'),'🧴 '+I3('пластик','пластик','plastic')],I3('Металдар ток өткізеді, резеңке мен пластик өткізбейді.','Металлы проводят ток, резина и пластик — нет.','Metals conduct electricity; rubber and plastic do not.')));
+add({inc:5},()=>M(ITP.el,EM('💡')+I3('Шам жануы үшін тізбек қандай болуы керек?','Каким должен быть круг (цепь), чтобы лампочка горела?','What must the circuit be like for the bulb to light up?'),[I3('Тұйық: сымдар үзілмеген','Замкнутым: провода без разрывов','Closed: no gaps in the wires'),I3('Ажыратылған','Разомкнутым','Open'),I3('Батареясыз','Без батарейки','Without a battery'),I3('Сымсыз','Без проводов','Without wires')],I3('Ток тек тұйық тізбекте жүреді.','Ток идёт только по замкнутой цепи.','Current flows only in a closed circuit.')));
+add({inc:5},()=>N(ITP.mag,EM('🧲')+I3('Магниттің неше полюсі бар?','Сколько полюсов у магнита?','How many poles does a magnet have?'),2,'',I3('Солтүстік (N) және оңтүстік (S).','Северный (N) и южный (S).','North (N) and south (S).')));
+add({inc:5},()=>{const s=rnd()<0.5;return M(ITP.mag,EM('🧲🧲')+(s?I3('Екі магниттің <b>бірдей</b> полюстерін (N және N) жақындатсақ, олар…','Если сблизить <b>одинаковые</b> полюса (N и N) двух магнитов, они…','If we bring the <b>same</b> poles (N and N) of two magnets together, they…'):I3('Екі магниттің <b>әртүрлі</b> полюстерін (N және S) жақындатсақ, олар…','Если сблизить <b>разные</b> полюса (N и S) двух магнитов, они…','If we bring <b>different</b> poles (N and S) of two magnets together, they…')),s?[I3('тебіледі','отталкиваются','push apart'),I3('тартылады','притягиваются','pull together'),I3('қызады','нагреваются','get hot'),I3('ештеңе болмайды','ничего не происходит','nothing happens')]:[I3('тартылады','притягиваются','pull together'),I3('тебіледі','отталкиваются','push apart'),I3('қызады','нагреваются','get hot'),I3('ештеңе болмайды','ничего не происходит','nothing happens')],I3('Бірдей полюстер тебіледі, әртүрлі полюстер тартылады.','Одинаковые полюса отталкиваются, разные — притягиваются.','Like poles repel, unlike poles attract.'))});
+add({inc:5},()=>{const U=6,R0=2,I=pk([0.5,1,1.5]);return{type:'sim',tp:ITP.el,q:EM('🔋')+I3('Реостатты (R) жүгірткімен немесе − / + батырмаларымен өзгерт: амперметр <b>'+fm(I)+' А</b> көрсетсін. Сосын «Тексеру» батырмасын бас.','Меняй реостат (R) ползунком или кнопками − / +, пока амперметр не покажет <b>'+fm(I)+' А</b>.','Change the rheostat (R) with the slider or the − / + buttons until the ammeter shows <b>'+fm(I)+' A</b>.'),sim:SIMF.circuit(U,R0),chk:v=>Math.abs(U/(R0+v.R)-I)<=0.03*I,ans:v=>'R = '+fm(v.R)+' Ω',right:'R = '+fm(U/I-R0)+' Ω',sol:'I = U/(R₀ + R)'}});
+add({inc:5},()=>{const n=ri(2,4);return N(ITP.el,EM('🔋'.repeat(n))+I3('Бір батареяның кернеуі 1,5 В. '+n+' батареяны бірінен соң бірін (тізбектей) жалғасақ, жалпы кернеу неше вольт болады?','Одна батарейка даёт 1,5 В. Если соединить '+n+' батарейки друг за другом (последовательно), какое будет общее напряжение?','One battery gives 1.5 V. If we connect '+n+' batteries one after another (in series), what is the total voltage?'),n*1.5,IU.V,n+' · 1,5 = '+fm(n*1.5)+' '+IU.V)});
+add({inc:5},()=>{const S=['🔋 '+I3('Батареяны аламыз','Берём батарейку','Take a battery'),'🔗 '+I3('Сымдарды батареяға жалғаймыз','Подключаем провода к батарейке','Connect the wires to the battery'),'💡 '+I3('Сымдарға шамды жалғаймыз','Подключаем к проводам лампочку','Connect the bulb to the wires'),'🔘 '+I3('Кілтті тұйықтаймыз — шам жанады','Замыкаем ключ — лампочка горит','Close the switch: the bulb lights up')];
+  return{type:'order',tp:ITP.el,q:I3('Тізбекті жинау қадамдарын дұрыс ретпен қой.','Расставь шаги сборки цепи по порядку.','Put the steps for building a circuit in order.'),opts:S,sol:S.join(' → ')}});
+add({inc:5},()=>M(ITP.el,EM('⚠️')+I3('Электр қауіпсіздігі: қайсысы <b>дұрыс</b>?','Электробезопасность: что <b>правильно</b>?','Electrical safety: which one is <b>right</b>?'),[I3('Розеткаға сулы қолмен тиіспеймін','Не трогаю розетку мокрыми руками','I never touch a socket with wet hands'),I3('Розеткаға шеге тығуға болады','Можно вставлять гвоздь в розетку','It is fine to put a nail in a socket'),I3('Үзілген сымды ұстап көремін','Трогаю оборванный провод','I touch a broken wire'),I3('Жаңбырда электр бағанына шығамын','Залезаю на столб в дождь','I climb an electric pole in the rain')],I3('Су ток өткізеді — сулы қолмен электрге тиіспейміз.','Вода проводит ток — не трогаем электричество мокрыми руками.','Water conducts electricity, so never touch it with wet hands.')));
+add({inc:5},()=>M(ITP.mag,EM('🧭')+I3('Компастың тілі қай бағытты көрсетеді?','Куда показывает стрелка компаса?','Which way does a compass needle point?'),[I3('Солтүстікке','На север','North'),I3('Шығысқа','На восток','East'),I3('Күнге қарай','На солнце','At the Sun'),I3('Кез келген жаққа','Куда угодно','Anywhere')],I3('Компас тілі — кішкентай магнит, Жер оны солтүстікке бұрады.','Стрелка компаса — маленький магнит, Земля поворачивает её на север.','A compass needle is a tiny magnet; the Earth turns it to point north.')));
+
 </script>
 <script>
 {
@@ -3005,7 +3133,7 @@ function eligible(atts,r){const a=atts.filter(x=>x.finished);if(a.some(x=>x.roun
 function buildRating(users,atts){const by={};atts.filter(a=>a.finished).forEach(a=>{(by[a.uid]=by[a.uid]||[]).push(a)});
   return users.filter(u=>by[u.id]).map(u=>{const a=by[u.id];const rounds=[1,2,3,4,5].map(r=>{const x=a.find(y=>y.round==r);return x?(x.passed?'p':'f'):''});
     let passed=0;for(let r=1;r<=5;r++){if(rounds[r-1]=='p')passed=r;else break}
-    return{name:short(u),track:u.track,org:u.org||'',city:u.city||'',rounds,passed,total:+a.reduce((s,x)=>s+(+x.score||0),0).toFixed(1),last:Math.max(...a.map(x=>+x.finished))}})
+    return{name:short(u),sen:isSen(u)?1:0,track:u.track,org:u.org||'',city:u.city||'',rounds,passed,total:+a.reduce((s,x)=>s+(+x.score||0),0).toFixed(1),last:Math.max(...a.map(x=>+x.finished))}})
   .sort((x,y)=>y.passed-x.passed||y.total-x.total||x.last-y.last)}
 const Local={
   db(){return LS.get('fz_db_v1',{users:[],attempts:[],reviews:[],msgs:[],adminPh:'',seq:0})},save(d){LS.set('fz_db_v1',d)},
@@ -3016,7 +3144,7 @@ const Local={
   async start(tok,r){const d=this.db();const u=d.users.find(x=>x.id==tok);const my=d.attempts.filter(a=>a.uid==tok);const open=my.find(a=>a.round==r&&!a.finished);if(open)return{started:open.started};if(!eligible(my,r))throw new Error(_T(704));const a={id:uid(),uid:u.id,round:r,started:now(),finished:0};d.attempts.push(a);this.save(d);return{started:a.started}},
   async submit(tok,p){const d=this.db();const a=d.attempts.find(x=>x.uid==tok&&x.round==p.round&&!x.finished);if(!a)throw new Error(_T(705));d.seq=(d.seq||0)+1;Object.assign(a,{finished:now(),score:p.score,max:p.max,pct:p.pct,passed:p.passed,dur:p.dur,answers:p.answers,certNo:'FZ-'+new Date().getFullYear()+'-'+String(d.seq).padStart(5,'0')});this.save(d);const{answers,...r}=a;return{attempt:r}},
   async rating(){const d=this.db();return buildRating(d.users,d.attempts)},
-  async stats(){const d=this.db();const r=buildRating(d.users,d.attempts);return{users:d.users.length,done:r.filter(x=>x.passed==5).length}},
+  async stats(){const d=this.db();const r=buildRating(d.users,d.attempts);return{v:2,users:d.users.length,done:r.filter(x=>x.passed==5).length}},
   async reviews(){return this.db().reviews.filter(r=>!r.hidden).sort((a,b)=>b.date-a.date).map(({uid,...r})=>r)},
   async addReview(tok,stars,text){const d=this.db();const u=d.users.find(x=>x.id==tok);if(!u)throw new Error(_T(706));d.reviews.push({id:uid(),uid:u.id,name:short(u),role:u.track,stars,text,date:now(),hidden:false});this.save(d);return{ok:true}},
   async feedback(name,contact,text){const d=this.db();d.msgs.push({id:uid(),date:now(),name,contact,text});this.save(d);return{ok:true}},
@@ -3042,13 +3170,13 @@ const API=API_URL?Remote:Local;
 
 /* ---------- Состояние ---------- */
 let ME=null,ATT=[],TOK=LS.get('fz_tok',null);let TOUR=null;let LAST=null;let FV={};let ADM={tok:SS.get('fz_adm'),data:null,tab:'over',q:'',round:0,uid:''};
-async function refreshMe(){if(!TOK){ME=null;ATT=[];return}try{const r=await API.me(TOK);ME=r.user;ATT=r.attempts||[]}catch(e){ME=null;ATT=[];TOK=null;LS.del('fz_tok')}}
+async function refreshMe(){if(!TOK){ME=null;ATT=[];setRounds();return}try{const r=await API.me(TOK);ME=r.user;ATT=r.attempts||[]}catch(e){ME=null;ATT=[];TOK=null;LS.del('fz_tok')}setRounds()}
 function snap(){window.claude?.hot?.snapshot?.(()=>({FV,tour:TOUR?{round:TOUR.round,ans:TOUR.ans,cur:TOUR.cur}:null}))}
 
 /* ---------- Навигация ---------- */
 function nav(){const h=location.hash.slice(1)||'home';const L=[['home',_T(712),''],['cabinet',_T(713),'cabinet'],['rating',_T(714),'rating'],['reviews',_T(715),'reviews'],['rules',_T(716),'rules']];
   $('#nav').innerHTML=L.map(([k,n,hr])=>`<a href="#${hr}" class="${h==k||(k=='cabinet'&&(h=='tour'||h=='result'))?'on':''}">${n}</a>`).join('')+(ME?_T(717,[esc(short(ME))]):_T(718,[h=='login'?'on':'']));
-  const lo=$('#logout');if(lo)lo.onclick=e=>{e.preventDefault();TOK=null;ME=null;ATT=[];LS.del('fz_tok');location.hash='';route()};
+  const lo=$('#logout');if(lo)lo.onclick=e=>{e.preventDefault();TOK=null;ME=null;ATT=[];LS.del('fz_tok');setRounds();location.hash='';route()};
   $('#demo').innerHTML=API_URL?'':_T(719,[]);
   $('#mode').textContent=API_URL?_T(720):_T(721)}
 function modal(html,onMount){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target==m||e.target.closest('[data-close]'))m.remove()});const k=e=>{if(e.key=='Escape'){m.remove();removeEventListener('keydown',k)}};addEventListener('keydown',k);onMount&&onMount(m);return m}
@@ -3088,23 +3216,23 @@ function atomAnim(){const cv=$('#atom');if(!cv)return;const rm=matchMedia('(pref
     ph=ph.filter(p=>t-p.t<1.6);ph.forEach(p=>{const s=(t-p.t)/1.6;const L=90;const dir=p.in?ang+Math.PI*0.15:ang;const d0=p.in?(1-s)*Math.max(W,H)*0.5:r+s*Math.max(W,H)*0.6;const bx=cx+Math.cos(dir)*d0,by=cy+Math.sin(dir)*d0;
       g.strokeStyle=p.c;g.lineWidth=p.in?2.5:4;g.beginPath();for(let q=0;q<=L;q+=3){const along=p.in?q:-q;const px=bx+Math.cos(dir)*along+Math.cos(dir+Math.PI/2)*Math.sin(q/6-t*20)*6,py=by+Math.sin(dir)*along+Math.sin(dir+Math.PI/2)*Math.sin(q/6-t*20)*6;q?g.lineTo(px,py):g.moveTo(px,py)}g.stroke()});
     g.fillStyle='rgba(13,18,51,.75)';g.font='italic 18px "STIX Two Text",serif';g.textAlign='left';g.fillText('hν = E'+'₅'+' − E₁',14,H-18);
-    if(!rm)requestAnimationFrame(fr)};requestAnimationFrame(fr)}
+    if(!rm&&!AXS.still&&!AXS.quiet)requestAnimationFrame(fr)};requestAnimationFrame(fr)}
 
 /* ---------- Регистрация и вход ---------- */
 let ROLEF='school';
-function register(){if(ME){location.hash='cabinet';return}ROLEF=FV._role||ROLEF;
+function register(){if(ME){location.hash='cabinet';return}ROLEF=FV._role||ROLEF;if(ROLEF=='inc'&&!SRV2)ROLEF='school';
   const ext={school:_T(753,[[7,8,9,10,11].map(g=>_T(752,[g,g])).join('')]),
     uni:_T(755,[[1,2,3,4,5,6].map(g=>_T(754,[g,g])).join('')]),
     tch:_T(756,[])};
-  app.innerHTML=_T(762,[Object.entries(ROLE).map(([k,v])=>`<button type="button" data-r="${k}" class="${k==ROLEF?'on':''}">${v}</button>`).join(''),ext[ROLEF],ROLEF=='school'?_T(757):'',[_T(758),_T(759),_T(760),_T(761)].map((s,i)=>`<div class="step" style="grid-template-columns:44px minmax(0,1fr)"><div class="n" style="width:40px;height:40px;font-size:16px">${i+1}</div><div><b>${s}</b></div></div>`).join('')]);
-  keep(app);app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ROLEF=b.dataset.r;FV._role=ROLEF;register()});
+  app.innerHTML=_T(762,[Object.entries(ROLE).filter(([k])=>k!='inc'||SRV2).map(([k,v])=>`<button type="button" data-r="${k}" class="${k==ROLEF?'on':''}">${v}</button>`).join(''),(ext[ROLEF]||ext.school),(ROLEF=='school'||ROLEF=='inc')?_T(757):'',[_T(758),_T(759),_T(760),_T(761)].map((s,i)=>`<div class="step" style="grid-template-columns:44px minmax(0,1fr)"><div class="n" style="width:40px;height:40px;font-size:16px">${i+1}</div><div><b>${s}</b></div></div>`).join('')]);
+  keep(app);app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ROLEF=b.dataset.r;FV._role=ROLEF;register();decorate('register')});
   $('#rf').onsubmit=async e=>{e.preventDefault();const v=id=>($('#f-'+id)?.value||'').trim();const m=$('#rmsg');
     const req=['lname','fname','org','city','email'].concat(ROLEF=='uni'?['spec']:[]);const miss=req.find(k=>!v(k));if(miss){msg(m,_T(763));$('#f-'+miss).focus();return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){msg(m,_T(764));return}
     if($('#f-pw').value.length<6){msg(m,_T(765));return}if($('#f-pw').value!==$('#f-pw2').value){msg(m,_T(766));return}
     if(!$('#f-ok').checked){msg(m,_T(767));return}
-    const email=v('email').toLowerCase();const u={role:ROLEF,lname:v('lname'),fname:v('fname'),mname:v('mname'),org:v('org'),city:v('city'),email,phone:v('phone'),grade:ROLEF=='school'?+v('grade'):'',course:ROLEF=='uni'?+v('course'):'',spec:v('spec'),exp:v('exp')};
-    u.track=ROLEF=='school'?'g'+u.grade:ROLEF;msg(m,_T(768),'info');
+    const email=v('email').toLowerCase();const u={role:ROLEF,lname:v('lname'),fname:v('fname'),mname:v('mname'),org:v('org'),city:v('city'),email,phone:v('phone'),grade:(ROLEF=='school'||ROLEF=='inc')?+v('grade'):'',course:ROLEF=='uni'?+v('course'):'',spec:v('spec'),exp:v('exp')};
+    u.track=ROLEF=='school'?'g'+u.grade:ROLEF;u.sen=(ROLEF=='inc'||($('#f-sen')&&$('#f-sen').checked))?1:0;msg(m,_T(768),'info');
     try{const r=await API.register(u,pwHash(email,$('#f-pw').value));TOK=r.token;LS.set('fz_tok',TOK);FV={};await refreshMe();location.hash='cabinet'}catch(err){msg(m,esc(err.message))}};
 }
 function login(){if(ME){location.hash='cabinet';return}
@@ -3114,13 +3242,13 @@ function login(){if(ME){location.hash='cabinet';return}
 }
 
 /* ---------- Кабинет ---------- */
-function catLine(u){return u.role=='school'?_T(772,[u.grade,u.org]):u.role=='uni'?_T(773,[u.course,u.org,u.spec?', '+u.spec:'']):_T(774,[u.org])}
+function catLine(u){return (u.role=='school'||u.role=='inc')?_T(772,[u.grade,u.org]):u.role=='uni'?_T(773,[u.course,u.org,u.spec?', '+u.spec:'']):_T(774,[u.org])}
 async function cabinet(){if(!TOK){location.hash='login';return}await refreshMe();if(!ME){location.hash='login';return}
   const fin=ATT.filter(a=>a.finished);const failed=fin.find(a=>!a.passed);const all5=fin.find(a=>a.round==5&&a.passed);
   const st=r=>{const a=fin.find(x=>x.round==r);if(a)return a.passed?'pass':'fail';const open=ATT.find(x=>x.round==r&&!x.finished);if(eligible(ATT,r))return open?'cont':'open';return'lock'};
-  app.innerHTML=_T(790,[esc(full(ME)),esc(catLine(ME)),esc(ME.city),TRACK[ME.track],all5?_T(775,[]):failed?_T(776,[esc(MOTIV[hashStr(ME.id)%MOTIV.length])]):'',[5,4,3,2,1].map(r=>{const s=st(r);const a=fin.find(x=>x.round==r);const R=ROUNDS[r];
-    return _T(786,[s=='pass'?'pass':s=='fail'?'fail':s=='open'||s=='cont'?'open':'',ROMAN[r],R.name,R.d,PER,R.time,R.pass,a?_T(779,[a.passed?'ok':'bad',a.passed?_T(777):_T(778),fm(a.score),a.max,a.pct,dstr(+a.finished)]):'',s=='open'?_T(780,[r]):s=='cont'?_T(781,[r]):a?_T(782,[a.id]):`<span class="badge">${failed?_T(783):_T(784)+ROMAN[r-1]+_T(785)}</span>`])}).join(''),fin.length?`<div class="certs" id="certs">${fin.sort((a,b)=>a.round-b.round).map(a=>_T(787,[a.id,a.id,certTitle(a),ROMAN[a.round],esc(a.certNo||'')])).join('')}${all5?_T(788,[]):''}</div>`:_T(789)]);
-  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const r=+b.dataset.go;if(st(r)=='cont'){procStart(r,()=>startTour(r),1);return}procStart(r,()=>startTour(r))});
+  app.innerHTML=_T(790,[esc(full(ME)),esc(catLine(ME)),esc(ME.city),TRACK[ME.track],all5?_T(775,[]):failed?_T(776,[esc(motiv(ME.id))]):'',[5,4,3,2,1].map(r=>{const s=st(r);const a=fin.find(x=>x.round==r);const R=ROUNDS[r];
+    return _T(786,[s=='pass'?'pass':s=='fail'?'fail':s=='open'||s=='cont'?'open':'',ROMAN[r],R.name,R.d,PER,Math.round(R.time*TMUL()),R.pass,a?_T(779,[a.passed?'ok':'bad',a.passed?_T(777):_T(778),fm(a.score),a.max,a.pct,dstr(+a.finished)]):'',s=='open'?_T(780,[r]):s=='cont'?_T(781,[r]):a?_T(782,[a.id]):`<span class="badge">${failed?_T(783):_T(784)+ROMAN[r-1]+_T(785)}</span>`])}).join(''),fin.length?`<div class="certs" id="certs">${fin.sort((a,b)=>a.round-b.round).map(a=>_T(787,[a.id,a.id,certTitle(a),ROMAN[a.round],esc(a.certNo||'')])).join('')}${all5?_T(788,[]):''}</div>`:_T(789)]);
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const r=+b.dataset.go;if(st(r)=='cont'){procStart(r,()=>startTour(r),1);return}storyThen(r,()=>procStart(r,()=>startTour(r)))});
   app.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>showCert(b.dataset.cert));
   for(const img of app.querySelectorAll('[data-prev]')){const id=img.dataset.prev;certURL(id,0.25).then(u=>{if(u)img.src=u})}
 }
@@ -3132,7 +3260,7 @@ function buildTasks(user,r){const seed=hashStr(user.id+'|'+r+'|fz5');setSeed(see
     if(x.type=='mc'||x.type=='multi')x.perm=shuf(x.opts.map((_,j)=>j));if(x.type=='order')x.perm=(()=>{let p;do{p=shuf(x.opts.map((_,j)=>j))}while(p.every((v,j)=>v==j));return p})();if(x.type=='match')x.rperm=shuf(x.opts.map((_,j)=>j));return x})}
 
 /* ---------- Прокторинг (наблюдение в браузере) ---------- */
-const MAXV=3,SERIOUS={tab:1,blur:1,fs:1};
+let MAXV=3;const SERIOUS={tab:1,blur:1,fs:1};
 const PK={tab:_T(791),blur:_T(792),fs:_T(793),copy:_T(794),paste:_T(795),menu:_T(796),keys:_T(797),print:_T(798),reload:_T(799)};
 const fsOK=()=>{const e=document.documentElement;return !!(e.requestFullscreen||e.webkitRequestFullscreen)};
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
@@ -3164,9 +3292,9 @@ document.addEventListener('contextmenu',e=>{if(inTour()){e.preventDefault();pMin
 document.addEventListener('keydown',e=>{if(!inTour())return;const k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
   if(e.key=='F12'||(c&&e.shiftKey&&['i','j','c','k'].includes(k))||(c&&['u','p','s'].includes(k))){e.preventDefault();pMinor('keys')}},true);
 addEventListener('keyup',e=>{if(inTour()&&e.key=='PrintScreen')pMinor('print')});
-function procStart(r,go,cont){modal(_T(817,[cont?_T(811):_T(812),ROMAN[r],ROUNDS[r].name,cont?_T(813):_T(814,[ROUNDS[r].time]),fsOK()?_T(815):'',MAXV,fsOK()?(cont?_T(811):_T(812))+_T(816):(cont?_T(811):_T(812))+_T(994)]),m=>{m.querySelector('#cy').onclick=()=>{m.remove();go()}})}
+function procStart(r,go,cont){modal(_T(817,[cont?_T(811):_T(812),ROMAN[r],ROUNDS[r].name,cont?_T(813):_T(814,[Math.round(ROUNDS[r].time*TMUL())]),fsOK()?_T(815):'',MAXV,fsOK()?(cont?_T(811):_T(812))+_T(816):(cont?_T(811):_T(812))+_T(994)]),m=>{m.querySelector('#cy').onclick=()=>{m.remove();go()}})}
 async function startTour(r){if(fsOK())goFS();try{const s=await API.start(TOK,r);const tasks=buildTasks(ME,r);const dk='fz_draft_'+ME.id+'_'+r;const dr=LS.get(dk,null)||(window._hotTour&&window._hotTour.round==r?window._hotTour:null);
-    TOUR={round:r,tasks,started:+s.started,deadline:+s.started+ROUNDS[r].time*60000,ans:dr?dr.ans:tasks.map(t=>t.type=='order'?[...t.perm]:t.type=='match'?t.opts.map(()=>-1):t.type=='multi'?[]:null),cur:dr?dr.cur||0:0,dk,proc:dr&&dr.proc?dr.proc:{v:0,log:[],fs:fsOK()?1:0}};if(dr&&dr.proc){TOUR.proc.log.push({t:now(),k:'reload'});saveDraft()}
+    TOUR={round:r,tasks,started:+s.started,deadline:+s.started+ROUNDS[r].time*TMUL()*60000,ans:dr?dr.ans:tasks.map(t=>t.type=='order'?[...t.perm]:t.type=='match'?t.opts.map(()=>-1):t.type=='multi'?[]:null),cur:dr?dr.cur||0:0,dk,proc:dr&&dr.proc?dr.proc:{v:0,log:[],fs:fsOK()?1:0}};if(dr&&dr.proc){TOUR.proc.log.push({t:now(),k:'reload'});saveDraft()}
     if(TOUR.proc.v>=MAXV){TOUR.proc.ended=1;submitTour('proc');return}
     location.hash='tour';if(location.hash=='#tour')tourView()}catch(e){modal(_T(818,[esc(e.message)]))}}
 let tick=0;
@@ -3189,7 +3317,7 @@ function tourView(){if(!TOUR){location.hash='cabinet';return}const T=TOUR,i=T.cu
     inp.querySelectorAll('[data-m]').forEach(s=>s.onchange=()=>{const a=[...T.ans[i]];a[+s.dataset.m]=+s.value;set(a)})}
   $('#prv').onclick=()=>{T.cur--;saveDraft();tourView()};$('#nxt').onclick=()=>{if(i==T.tasks.length-1)finishAsk();else{T.cur++;saveDraft();tourView()}};
   app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{T.cur=+b.dataset.j;saveDraft();tourView()});$('#fin').onclick=finishAsk;
-  clearInterval(tick);const upd=()=>{const el=$('#tmr');if(!el||!TOUR){clearInterval(tick);return}const left=TOUR.deadline-now();el.textContent=left>0?String(Math.floor(left/60000)).padStart(2,'0')+':'+String(Math.floor(left/1000)%60).padStart(2,'0'):'00:00';el.classList.toggle('low',left<120000);if(left<=0){clearInterval(tick);submitTour(true)}};upd();tick=setInterval(upd,500);scrollTo(0,0);if(T.proc.fs&&!isFS()&&!document.getElementById('pov'))setTimeout(()=>{if(TOUR===T&&!T.sending&&!isFS()&&!document.getElementById('pov'))pFsGate()},500);
+  tourPost(T,t,i);clearInterval(tick);const upd=()=>{const el=$('#tmr');if(!el||!TOUR){clearInterval(tick);return}const left=TOUR.deadline-now();const hid=AXS.hideT&&left>300000;el.classList.toggle('hid',hid);if(AXS.hideT&&left<=300000&&left>0&&!TOUR._t5){TOUR._t5=1;pToast(AX('t5'))}el.textContent=hid?AX('tHidden'):left>0?String(Math.floor(left/60000)).padStart(2,'0')+':'+String(Math.floor(left/1000)%60).padStart(2,'0'):'00:00';el.classList.toggle('low',left<120000);if(left<=0){clearInterval(tick);submitTour(true)}};upd();tick=setInterval(upd,500);scrollTo(0,0);if(T.proc.fs&&!isFS()&&!document.getElementById('pov'))setTimeout(()=>{if(TOUR===T&&!T.sending&&!isFS()&&!document.getElementById('pov'))pFsGate()},500);
   function finishAsk(){const left=T.tasks.filter((_,k)=>!answered(k)).length;confirmBox(left?_T(836,[left]):_T(837),()=>submitTour(false),_T(838))}
 }
 function parseNum(s){s=String(s??'').trim().replace(/\s/g,'').replace(/,/g,'.').replace(/[−–]/g,'-');if(!s)return NaN;let m=s.match(/^(-?\d*\.?\d+)\s*[*·×xх]\s*10\^?(-?\d+)$/i);if(m)return +m[1]*10**+m[2];m=s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/);if(m)return +m[1]/+m[2];return Number(s)}
@@ -3209,7 +3337,7 @@ async function submitTour(auto){const T=TOUR;if(!T||T.sending)return;T.sending=t
   catch(e){T.sending=false;app.innerHTML=_T(840,[esc(e.message)]);$('#again').onclick=()=>submitTour(auto)}}
 function result(){if(!LAST){location.hash='cabinet';return}const{attempt:a,res,auto,proc}=LAST;const r=a.round;const grand=a.passed&&r==5;
   app.innerHTML=_T(855,[ROMAN[r],ROUNDS[r].name,auto=='proc'?_T(841):auto?_T(842):'',a.pct,fm(a.score),a.max,ROUNDS[r].pass,a.passed?`<div class="msg ok" style="font-size:17px"><b>${grand?_T(843):_T(844)}</b> ${grand?_T(845):_T(846,[ROMAN[r+1],ROUNDS[r+1].name])}</div>`
-    :_T(847,[ROUNDS[r].pass-a.pct,esc(MOTIV[hashStr(a.id)%MOTIV.length])]),proc&&proc.v?_T(849,[proc.v,proc.ended?_T(848):'']):'',res.map(x=>`<div class="qa" style="display:flex;gap:12px;align-items:center"><span class="badge ${x.frac>=1?'ok':x.frac>0?'':'bad'}">${x.frac>=1?'✓':x.frac>0?'½':'✗'} ${fm(x.pts)}</span><span>${x.n}. ${esc(x.tp)}</span></div>`).join(''),a.passed&&r<5?_T(850,[ROMAN[r+1]]):_T(851,[]),grand?_T(852):_T(853),grand?_T(854):'']);
+    :_T(847,[ROUNDS[r].pass-a.pct,esc(motiv(a.id))]),proc&&proc.v?_T(849,[proc.v,proc.ended?_T(848):'']):'',res.map(x=>`<div class="qa" style="display:flex;gap:12px;align-items:center"><span class="badge ${x.frac>=1?'ok':x.frac>0?'':'bad'}">${x.frac>=1?'✓':x.frac>0?'½':'✗'} ${fm(x.pts)}</span><span>${x.n}. ${esc(x.tp)}</span></div>`).join(''),a.passed&&r<5?_T(850,[ROMAN[r+1]]):_T(851,[]),grand?_T(852):_T(853),grand?_T(854):'']);
   const id=grand?'grand':a.id;certURL(id,0.6).then(u=>{const im=$('#cimg');if(im&&u)im.src=u});$('#cbig').onclick=()=>showCert(id);$('#cdl').onclick=()=>downloadCert(id);const c2=$('#cdl2');if(c2)c2.onclick=()=>showCert(a.id);scrollTo(0,0)}
 
 /* ---------- Сертификаты ---------- */
@@ -3229,14 +3357,14 @@ async function drawCert(id){await AWAIT_FONTS();const u=ME;if(!u)return null;con
   g.fillStyle=ink;g.font=`800 ${kind=='part'?84:96}px Unbounded,Inter,sans-serif`;g.fillText(kind=='grand'?_T(860):kind=='pass'?_T(861):_T(862),W/2,300);
   g.font='italic 36px "STIX Two Text",Georgia,serif';g.fillStyle='#4b5175';g.fillText(kind=='grand'?_T(863):kind=='pass'?_T(864):_T(865),W/2,385);
   g.fillStyle=main;g.font='700 70px "STIX Two Text",Georgia,serif';g.fillText(full(u),W/2,480);g.fillStyle=main;g.fillRect(W/2-420,505,840,3);
-  g.fillStyle='#4b5175';g.font='500 30px Inter,sans-serif';const who=u.role=='school'?_T(866,[u.grade,u.org,u.city]):u.role=='uni'?_T(867,[u.course,u.org,u.city]):_T(868,[u.org,u.city]);wrapText(g,who,W/2,555,1300,40);
+  g.fillStyle='#4b5175';g.font='500 30px Inter,sans-serif';const who=(u.role=='school'||u.role=='inc')?_T(866,[u.grade,u.org,u.city]):u.role=='uni'?_T(867,[u.course,u.org,u.city]):_T(868,[u.org,u.city]);wrapText(g,who,W/2,555,1300,40);
   g.fillStyle=ink;g.font='500 38px Inter,sans-serif';let body,score;
   if(kind=='grand'){const tot=fin.reduce((s,x)=>s+(+x.score||0),0);body=_T(869);score=_T(870,[fm(tot),5*PER*PTS])}
   else if(kind=='pass'){body=a.round<5?_T(871,[ROMAN[a.round],ROUNDS[a.round].name,ROMAN[a.round+1]]):_T(872,[]);score=_T(873,[fm(a.score),a.max,a.pct])}
   else{body=_T(874,[ROMAN[a.round],ROUNDS[a.round].name]);score=_T(873,[fm(a.score),a.max,a.pct])}
   const n=wrapText(g,body,W/2,655,kind=='grand'?1100:1350,52);g.font='700 36px Inter,sans-serif';g.fillStyle=main;g.fillText(score,W/2,655+n*52+30);
   if(kind=='grand'){g.font='italic 34px "STIX Two Text",Georgia,serif';g.fillStyle='#4b5175';wrapText(g,_T(875),W/2,655+n*52+100,1200,44)}
-  if(kind=='part'){g.font='italic 32px "STIX Two Text",Georgia,serif';g.fillStyle='#4b5175';wrapText(g,'«'+MOTIV[hashStr(a.id)%MOTIV.length]+'»',W/2,655+n*52+100,1300,42)}
+  if(kind=='part'){g.font='italic 32px "STIX Two Text",Georgia,serif';g.fillStyle='#4b5175';wrapText(g,'«'+motiv(a.id)+'»',W/2,655+n*52+100,1300,42)}
   g.textAlign='left';g.fillStyle='#4b5175';g.font='500 26px Inter,sans-serif';const last=kind=='grand'?fin.reduce((m,x)=>Math.max(m,+x.finished),0):+a.finished;
   g.fillText(_T(876)+dstr(last),130,H-190);g.fillText('№ '+(kind=='grand'?'FZ-G-'+(hashStr(u.id)%1e6).toString().padStart(6,'0'):a.certNo||''),130,H-150);
   g.textAlign='right';g.fillText(_T(877),W-130,H-150);g.strokeStyle='#4b5175';g.lineWidth=2;g.beginPath();g.moveTo(W-470,H-190);g.lineTo(W-130,H-190);g.stroke();
@@ -3250,7 +3378,7 @@ async function showCert(id,afterDl){const u=await certURL(id,0.7);if(!u)return;m
 
 /* ---------- Рейтинг ---------- */
 const dots=r=>`<span class="dots">${r.map((s,i)=>_T(884,[s,ROMAN[i+1],s=='p'?_T(777):s=='f'?_T(778):_T(883),ROMAN[i+1]])).join('')}</span>`;
-function rtTable(rows,off=0){return _T(885,[rows.map((r,i)=>`<tr><td class="place">${off+i+1}</td><td><b>${esc(r.name)}</b><br><span style="color:var(--mute);font-size:13.5px">${esc(r.org)}${r.city?', '+esc(r.city):''}</span></td><td>${esc(TRACK[r.track]||r.track)}</td><td>${dots(r.rounds)}</td><td><b>${fm(r.total)}</b></td></tr>`).join('')])}
+function rtTable(rows,off=0){return _T(885,[rows.map((r,i)=>`<tr><td class="place">${off+i+1}</td><td><b>${esc(r.name)}</b>${+r.sen?' <span class="senm" title="'+esc(AX('senTitle'))+'">♿</span>':''}<br><span style="color:var(--mute);font-size:13.5px">${esc(r.org)}${r.city?', '+esc(r.city):''}</span></td><td>${esc(TRACK[r.track]||r.track)}</td><td>${dots(r.rounds)}</td><td><b>${fm(r.total)}</b></td></tr>`).join('')])}
 let RTF='all';
 async function rating(){app.innerHTML=_T(888,[[['all',_T(886)],['school',_T(887)],...Object.keys(TRACK).map(k=>[k,TRACK[k]])].map(([k,n])=>`<button data-f="${k}" class="${k==RTF?'on':''}">${n}</button>`).join('')]);
   let rows=[];try{rows=await API.rating()}catch(e){$('#rtw').innerHTML=`<div class="msg err">${esc(e.message)}</div>`;return}
@@ -3286,7 +3414,7 @@ function adminView(){const D=ADM.data,U=Object.fromEntries(D.users.map(u=>[u.id,
   if(ADM.tab=='users'){ac.innerHTML=_T(925,[esc(ADM.q)]);
     const draw=()=>{const q=ADM.q.toLowerCase();const L=D.users.filter(u=>!q||[u.lname,u.fname,u.email,u.org,u.city,u.phone].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.created-a.created);
       $('#ul').innerHTML=L.length?_T(929,[L.map(u=>{const a=fin.filter(x=>x.uid==u.id);const r=[1,2,3,4,5].map(n=>{const x=a.find(y=>y.round==n);return x?(x.passed?'p':'f'):''});
-        return _T(928,[esc(full(u)),esc(TRACK[u.track]),u.role=='uni'?'<br><small>'+esc(u.spec)+', '+u.course+_T(926):u.role=='tch'&&u.exp?_T(927)+esc(u.exp)+'</small>':'',esc(u.org),esc(u.city),esc(u.email),u.phone?'<br><small>'+esc(u.phone)+'</small>':'',dstr(+u.created),dots(r),u.id,u.id,u.id])}).join('')]):_T(930);
+        return _T(928,[esc(full(u)),esc(TRACK[u.track])+(isSen(u)?' ♿':''),u.role=='uni'?'<br><small>'+esc(u.spec)+', '+u.course+_T(926):u.role=='tch'&&u.exp?_T(927)+esc(u.exp)+'</small>':'',esc(u.org),esc(u.city),esc(u.email),u.phone?'<br><small>'+esc(u.phone)+'</small>':'',dstr(+u.created),dots(r),u.id,u.id,u.id])}).join('')]):_T(930);
       ac.querySelectorAll('[data-ua]').forEach(b=>b.onclick=()=>{ADM.uid=b.dataset.ua;ADM.tab='ans';adminView()});
       ac.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>op('resetPw',b.dataset.pw,_T(931),r=>setTimeout(()=>modal(_T(932,[esc(r.pw)])),400)));
       ac.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>op('deleteUser',b.dataset.del,_T(933)))};
@@ -3373,13 +3501,124 @@ function decorate(h){h=h||'home';const page=document.querySelector('#app .page')
   if(page&&G&&!page.querySelector('.guide')){const html=guideHTML(G[0],G[1],g_(h));if(h=='cabinet'){const f=page.querySelector('.crumbs');(f&&f.nextElementSibling||f).insertAdjacentHTML('afterend',html)}else{const h1=page.querySelector('h1');if(h1){const nx=h1.nextElementSibling;(nx&&nx.classList.contains('lead')?nx:h1).insertAdjacentHTML('afterend',html)}}}
   if(h=='result'&&page&&LAST&&!page.querySelector('.guide')){const a=LAST.attempt;const k=a.passed&&a.round==5?'grand':a.passed?'pass':'fail';const m=page.querySelector('.msg');if(m)m.insertAdjacentHTML('afterend',guideHTML('newton',k=='fail'?'cheer':'happy',g_(k)))}
   const i=SEQ.indexOf(h);if(i>=0){const host=page||document.querySelector('#app');if(host&&!host.querySelector('.pager')){const pv=SEQ[i-1],nx=SEQ[i+1];const tgt=page?page:document.querySelector('#app');tgt.insertAdjacentHTML('beforeend',`<div class="${page?'':'wrap '}pager">${pv?`<a href="#${pv=='home'?'':pv}" class="pg prev"><i>←</i><span><small>${g_('prev')}</small>${esc(PNAME(pv))}</span></a>`:'<span></span>'}${nx?`<a href="#${nx}" class="pg next"><span><small>${g_('next')}</small>${esc(PNAME(nx))}</span><i>→</i></a>`:''}</div>`)}}
-  dockUpd()}
+  axDecorate(h);dockUpd()}
 function dock(){if(document.getElementById('dock'))return;document.body.insertAdjacentHTML('beforeend',`<div id="prog"></div><div id="dock" role="toolbar" aria-label="nav"><button type="button" data-d="back" title="${esc(g_('back'))}" aria-label="${esc(g_('back'))}">←</button><button type="button" data-d="top" title="${esc(g_('top'))}" aria-label="${esc(g_('top'))}">↑</button><button type="button" data-d="bottom" title="${esc(g_('bottom'))}" aria-label="${esc(g_('bottom'))}">↓</button><button type="button" data-d="fwd" title="${esc(g_('fwd'))}" aria-label="${esc(g_('fwd'))}">→</button></div>`);
   document.querySelectorAll('#dock [data-d]').forEach(b=>b.onclick=()=>{const d=b.dataset.d;if(d=='back')history.back();if(d=='fwd')history.forward();if(d=='top')scrollTo({top:0,behavior:'smooth'});if(d=='bottom')scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'})});
   addEventListener('scroll',dockUpd,{passive:true});addEventListener('resize',dockUpd)}
 function dockUpd(){const d=document.getElementById('dock'),p=document.getElementById('prog');if(!d)return;const H=document.documentElement.scrollHeight-innerHeight,y=scrollY;
   d.classList.toggle('hide',location.hash=='#tour');d.querySelector('[data-d=top]').disabled=y<120;d.querySelector('[data-d=bottom]').disabled=y>=H-120;d.querySelector('[data-d=back]').disabled=history.length<2;if(p)p.style.width=(H>0?Math.min(100,y/H*100):0)+'%'}
-const boot=async d=>{applyStatic();dock();langChooser();if(d&&d.FV)FV=d.FV;if(d&&d.tour)window._hotTour=d.tour;await refreshMe();route()};
+
+/* ---------- Қолжетімділік / инклюзия ---------- */
+const AXT={
+kk:{a11y:'Қолжетімділік',aTitle:'Қолжетімділік баптаулары',aSize:'Мәтін өлшемі',aHc:'Жоғары контраст',aDys:'Оқуға жеңіл қаріп (дислексия)',aStill:'Анимацияны тоқтату',aRuler:'Оқу сызғышы (жолды бөлектейді)',aQuiet:'Тыныш режим (безендірусіз, бәсең түстер)',aHideT:'Тур кезінде таймерді жасыру (соңғы 5 минутта көрінеді)',aNums:'Тапсырмадағы сандарды бөлектеу',aRead:'🔊 Бетті дауыстап оқу',aStop:'⏹ Тоқтату',aReset:'Бастапқы баптау',aNote:'Баптаулар осы құрылғыда сақталады. Оларды тур кезінде де өзгертуге болады — бұл прокторингке әсер етпейді.',aDone:'Дайын',
+ tts:'🔊 Тыңдау',ttsStop:'⏹ Тоқтату',noVoice:'Құрылғыда қазақ тіліндегі дауыс табылмады — мәтін басқа дауыспен оқылады.',noTTS:'Бұл браузер дауыстап оқуды қолдамайды.',tHidden:'⏳ Уақыт жеткілікті',t5:'Тур аяқталуына 5 минут қалды.',
+ senL:'Маған ерекше жағдай қажет (ерекше білім беру қажеттілігі)',senS:'Уақыт +50%, прокторинг жұмсартылады (6 ескертуге дейін). Рейтингте атыңыздың жанында ♿ белгісі тұрады. Сертификатта бұл көрсетілмейді.',
+ incRole:'Инклюзивті трек',incTrack:'«Ашық әлем»',incInfo:'<b>«Ашық әлем» — инклюзивті трек.</b> Ерекше білім беру қажеттілігі бар оқушыларға арналған: тапсырмалар суретті, нұсқаулары қысқа, уақыт +50%, әр турдың өту балы — 50%. Сынып пен мектепті көрсетіңіз.',
+ incD:['Айналадағы құбылыстар, суреттермен','Өлшеу және өлшем бірліктері','Қозғалыс пен күш, модель және бейне','Жылу, жарық және дыбыс','Электр және магнит, интерактивті тізбек'],
+ senMark:'♿ — ерекше жағдаймен (уақыт +50%) қатысқандар. «Ашық әлем» трегі жеке есептеледі.',senTitle:'Ерекше жағдай: уақыт +50%',
+ story:'Тур қалай өтеді?',storyL:'Қадамдық суретті нұсқаулық',st:[['📖','Ережені оқимын да, «Бастау» батырмасын басамын.'],['🖥','Экран толық ашылады. Басқа бетке немесе бағдарламаға өтпеймін.'],['🧩','6 тапсырма бар. «Келесі →» және «← Артқа» батырмаларымен ауысамын.'],['🔊','Тапсырманы тыңдағым келсе — «Тыңдау» батырмасын басамын.'],['♿','Қаріпті үлкейту, түстерді өзгерту үшін жоғарыдағы ♿ батырмасын басамын.'],['✅','Бәрін орындаған соң «Турды аяқтау» батырмасын басамын.'],['🏆','Нәтиже мен сертификат бірден шығады!']],storyOk:'Түсінікті, жалғастыру',
+ skip:'Негізгі мазмұнға өту',vidNote:'🔇 Бейнеде дыбыс жоқ — барлық қажетті ақпарат экранда көрінеді. Бейнені тоқтатып, қайта көруге болады.',
+ homeInc:'Барлығына қолжетімді олимпиада',homeIncL:'Ерекше білім беру қажеттілігі бар қатысушыларға арналған мүмкіндіктер:',hi:[['♿','Қолжетімділік панелі','Үлкен мәтін, жоғары контраст, оқуға жеңіл қаріп, оқу сызғышы.'],['🔊','Дауыстап оқу','Тапсырма мен жауап нұсқаларын қазақ, орыс, ағылшын тілдерінде оқып береді.'],['⏳','Қосымша уақыт','Ерекше жағдай белгіленсе — уақыт +50%, прокторинг жұмсартылады.'],['🌿','Тыныш режим','Безендіру мен анимация жасырылады, таймерді жасыруға болады.'],['⌨️','Пернетақта мен батырмалар','Сүйреу жоқ: реттеу ↑↓, модельдер − / + батырмаларымен басқарылады.'],['🌍','«Ашық әлем» трегі','Суреті көп, нұсқауы қысқа бес тур — өз деңгейіңде жеңіске жет!']],homeIncB:'Тіркелу',homeIncA:'♿ Баптауларды ашу',
+ motSen:['Сіздің табандылығыңыз — нағыз күш! Әр жаңа қадам сізді алға жетелейді.','Ғалымдар да бірден таппаған. Сіз бүгін тағы бір тәжірибе жинадыңыз!','Сіз батыл болдыңыз — бұл ең маңызды жеңіс!'],
+ task:'Тапсырма {0}.',opt:'{0}-нұсқа:',pair:'Сәйкестендір:',orderS:'Реттеу керек:',ans:'Жауап бірлігі:',
+ rIncH:'Қолжетімділік және инклюзия',rInc:'Ерекше білім беру қажеттілігі бар қатысушылар тіркелу кезінде «ерекше жағдай» белгісін қоя алады: тур уақыты 50%-ға ұзарады, прокторингте турды аяқтайтын шек 6 ескертуге дейін көтеріледі. Белгі қатысушының өз сөзімен қойылады, сондықтан әділдік үшін рейтингте ♿ белгісімен көрсетіледі, ал сертификатта жазылмайды. «Ашық әлем» инклюзивті трегінің тапсырмалары жеңілірек, суретті, өту балы — 50%, рейтингі жеке. Барлық қатысушыға қолжетімділік панелі (♿), тапсырмаларды дауыстап оқу, тыныш режим және таймерді жасыру мүмкіндіктері ашық.',
+ fs:['A','A+','A++'],sizeL:['Қалыпты','Үлкен','Өте үлкен']},
+ru:{a11y:'Доступность',aTitle:'Настройки доступности',aSize:'Размер текста',aHc:'Высокий контраст',aDys:'Шрифт для лёгкого чтения (дислексия)',aStill:'Остановить анимацию',aRuler:'Линейка чтения (подсвечивает строку)',aQuiet:'Тихий режим (без украшений, спокойные цвета)',aHideT:'Скрывать таймер во время тура (покажется за 5 минут до конца)',aNums:'Выделять числа в заданиях',aRead:'🔊 Читать страницу вслух',aStop:'⏹ Стоп',aReset:'Сбросить',aNote:'Настройки сохраняются на этом устройстве. Их можно менять и во время тура — на прокторинг это не влияет.',aDone:'Готово',
+ tts:'🔊 Слушать',ttsStop:'⏹ Стоп',noVoice:'На устройстве нет голоса для этого языка — текст будет прочитан другим голосом.',noTTS:'Этот браузер не поддерживает чтение вслух.',tHidden:'⏳ Времени достаточно',t5:'До конца тура осталось 5 минут.',
+ senL:'Мне нужны особые условия (особые образовательные потребности)',senS:'Время +50%, мягкий прокторинг (до 6 предупреждений). В рейтинге рядом с именем будет значок ♿. В сертификате это не указывается.',
+ incRole:'Инклюзивный трек',incTrack:'«Открытый мир»',incInfo:'<b>«Открытый мир» — инклюзивный трек.</b> Для учащихся с особыми образовательными потребностями: задания с картинками, короткие инструкции, время +50%, проходной балл каждого тура — 50%. Укажите класс и школу.',
+ incD:['Явления вокруг нас, с картинками','Измерения и единицы','Движение и сила, модель и видео','Тепло, свет и звук','Электричество и магнетизм, интерактивная цепь'],
+ senMark:'♿ — участники с особыми условиями (время +50%). Трек «Открытый мир» считается отдельно.',senTitle:'Особые условия: время +50%',
+ story:'Как проходит тур?',storyL:'Пошаговая инструкция в картинках',st:[['📖','Читаю правила и нажимаю «Начать».'],['🖥','Экран откроется целиком. Не перехожу на другие страницы и программы.'],['🧩','Будет 6 заданий. Переключаюсь кнопками «Далее →» и «← Назад».'],['🔊','Хочу послушать задание — нажимаю «Слушать».'],['♿','Чтобы увеличить шрифт или поменять цвета — нажимаю ♿ вверху.'],['✅','Когда всё сделано — нажимаю «Завершить тур».'],['🏆','Результат и сертификат появятся сразу!']],storyOk:'Понятно, продолжить',
+ skip:'Перейти к основному содержанию',vidNote:'🔇 В видео нет звука — вся нужная информация видна на экране. Видео можно остановить и пересмотреть.',
+ homeInc:'Олимпиада, доступная каждому',homeIncL:'Возможности для участников с особыми образовательными потребностями:',hi:[['♿','Панель доступности','Крупный текст, высокий контраст, шрифт для лёгкого чтения, линейка чтения.'],['🔊','Чтение вслух','Задание и варианты ответа читаются на казахском, русском и английском.'],['⏳','Дополнительное время','С отметкой «особые условия» — время +50% и мягкий прокторинг.'],['🌿','Тихий режим','Без украшений и анимации, таймер можно скрыть.'],['⌨️','Клавиатура и кнопки','Без перетаскивания: порядок — кнопками ↑↓, модели — кнопками − / +.'],['🌍','Трек «Открытый мир»','Пять туров с картинками и короткими инструкциями — побеждай на своём уровне!']],homeIncB:'Регистрация',homeIncA:'♿ Открыть настройки',
+ motSen:['Ваше упорство — настоящая сила! Каждый новый шаг ведёт вперёд.','Учёные тоже находили ответы не сразу. Сегодня у вас стало на один опыт больше!','Вы были смелыми — и это самая важная победа!'],
+ task:'Задание {0}.',opt:'Вариант {0}:',pair:'Сопоставь:',orderS:'Нужно расставить:',ans:'Единица ответа:',
+ rIncH:'Доступность и инклюзия',rInc:'Участники с особыми образовательными потребностями могут поставить при регистрации отметку «особые условия»: время тура увеличивается на 50%, порог автоматического завершения в прокторинге поднимается до 6 предупреждений. Отметка ставится со слов участника, поэтому для честности в рейтинге она показывается значком ♿, а в сертификате не указывается. Инклюзивный трек «Открытый мир» — более лёгкие задания с картинками, проходной балл 50%, отдельный рейтинг. Всем участникам доступны панель доступности (♿), чтение заданий вслух, тихий режим и скрытие таймера.',
+ fs:['A','A+','A++'],sizeL:['Обычный','Крупный','Очень крупный']},
+en:{a11y:'Accessibility',aTitle:'Accessibility settings',aSize:'Text size',aHc:'High contrast',aDys:'Easy-reading font (dyslexia)',aStill:'Stop animations',aRuler:'Reading ruler (highlights the line)',aQuiet:'Calm mode (no decorations, soft colours)',aHideT:'Hide the timer during a round (it appears in the last 5 minutes)',aNums:'Highlight numbers in tasks',aRead:'🔊 Read the page aloud',aStop:'⏹ Stop',aReset:'Reset',aNote:'Settings are saved on this device. You can change them during a round too; this does not affect proctoring.',aDone:'Done',
+ tts:'🔊 Listen',ttsStop:'⏹ Stop',noVoice:'No voice for this language was found on your device, so another voice will read the text.',noTTS:'This browser cannot read text aloud.',tHidden:'⏳ Plenty of time',t5:'5 minutes left until the end of the round.',
+ senL:'I need special conditions (special educational needs)',senS:'+50% time and gentler proctoring (up to 6 warnings). A ♿ mark appears next to your name in the rating. It is not shown on certificates.',
+ incRole:'Inclusive track',incTrack:'"Open World"',incInfo:'<b>"Open World" is the inclusive track.</b> It is for students with special educational needs: tasks with pictures, short instructions, +50% time, and a 50% pass mark in every round. Please give your grade and school.',
+ incD:['Everyday phenomena, with pictures','Measuring and units','Motion and force, a model and a video','Heat, light and sound','Electricity and magnets, an interactive circuit'],
+ senMark:'♿ marks participants with special conditions (+50% time). The "Open World" track is ranked separately.',senTitle:'Special conditions: +50% time',
+ story:'How does a round work?',storyL:'Step-by-step picture guide',st:[['📖','I read the rules and press "Start".'],['🖥','The screen opens full size. I do not switch to other pages or apps.'],['🧩','There are 6 tasks. I move between them with "Next →" and "← Back".'],['🔊','If I want to hear a task, I press "Listen".'],['♿','To make the text bigger or change colours, I press ♿ at the top.'],['✅','When I have finished, I press "Finish round".'],['🏆','The result and certificate appear straight away!']],storyOk:'Got it, continue',
+ skip:'Skip to main content',vidNote:'🔇 The video has no sound; everything you need is shown on screen. You can pause and replay it.',
+ homeInc:'An olympiad open to everyone',homeIncL:'Features for participants with special educational needs:',hi:[['♿','Accessibility panel','Large text, high contrast, an easy-reading font and a reading ruler.'],['🔊','Read aloud','Tasks and answer options are read in Kazakh, Russian and English.'],['⏳','Extra time','With "special conditions" ticked: +50% time and gentler proctoring.'],['🌿','Calm mode','Decorations and animations are hidden, and the timer can be hidden.'],['⌨️','Keyboard and buttons','No dragging: ordering uses ↑↓ buttons, models use − / + buttons.'],['🌍','"Open World" track','Five rounds with pictures and short instructions: succeed at your own level!']],homeIncB:'Register',homeIncA:'♿ Open settings',
+ motSen:['Your persistence is real strength! Every new step takes you forward.','Scientists did not find answers straight away either. Today you gained one more experiment!','You were brave, and that is the most important victory!'],
+ task:'Task {0}.',opt:'Option {0}:',pair:'Match:',orderS:'Put in order:',ans:'Answer unit:',
+ rIncH:'Accessibility and inclusion',rInc:'Participants with special educational needs can tick "special conditions" when registering: round time is increased by 50%, and the proctoring limit that ends a round rises to 6 warnings. The box is ticked on the participant\'s own word, so for fairness it is shown with a ♿ mark in the rating, but it is not shown on certificates. The inclusive "Open World" track has easier tasks with pictures, a 50% pass mark and its own rating. Every participant can use the accessibility panel (♿), read-aloud for tasks, calm mode and the hidden timer.',
+ fs:['A','A+','A++'],sizeL:['Normal','Large','Extra large']}};
+const AX=(k,a)=>{let s=(AXT[LANG]||AXT.ru)[k];if(s==null)s=AXT.ru[k];if(a&&typeof s=='string')s=s.replace(/\{(\d+)\}/g,(m,i)=>a[i]);return s};
+const AXS=Object.assign({fs:0,hc:false,dys:false,still:false,ruler:false,quiet:false,hideT:false,nums:false},LS.get('fz_a11y',{}));
+function axApply(){const r=document.documentElement,c=r.classList;['a-fs1','a-fs2'].forEach(x=>c.remove(x));if(AXS.fs)c.add('a-fs'+AXS.fs);
+  c.toggle('a-hc',!!AXS.hc);c.toggle('a-dys',!!AXS.dys);c.toggle('a-still',!!AXS.still);c.toggle('a-quiet',!!AXS.quiet);
+  if(AXS.dys&&!document.getElementById('lexend')){const l=document.createElement('link');l.id='lexend';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap';document.head.appendChild(l)}
+  let ru=document.getElementById('ruler');if(AXS.ruler&&!ru){ru=document.createElement('div');ru.id='ruler';ru.setAttribute('aria-hidden','true');document.body.appendChild(ru);addEventListener('pointermove',e=>{const x=document.getElementById('ruler');if(x)x.style.top=(e.clientY-22)+'px'},{passive:true})}
+  if(!AXS.ruler&&ru)ru.remove();const b=document.getElementById('a11yb');if(b)b.classList.toggle('on',AXS.fs||AXS.hc||AXS.dys||AXS.still||AXS.ruler||AXS.quiet||AXS.hideT||AXS.nums)}
+axApply();
+/* дауыстап оқу */
+const SPK={kk:{'=':' тең ','·':' көбейтілген ','×':' көбейтілген ','/':' бөлінген ','²':' квадрат ','³':' куб ','√':' түбір ','−':' минус ','Δ':' дельта ','≈':' шамамен ','π':' пи ','ρ':' ро ','λ':' лямбда ','ν':' ню ','μ':' мю ','α':' альфа ','ω':' омега ','η':' эта ','°C':' градус Цельсий','°':' градус','%':' пайыз','→':', ','<':' кіші ','>':' үлкен '},
+ ru:{'=':' равно ','·':' умножить на ','×':' умножить на ','/':' делить на ','²':' в квадрате ','³':' в кубе ','√':' корень из ','−':' минус ','Δ':' дельта ','≈':' примерно ','π':' пи ','ρ':' ро ','λ':' лямбда ','ν':' ню ','μ':' мю ','α':' альфа ','ω':' омега ','η':' эта ','°C':' градусов Цельсия','°':' градусов','%':' процентов','→':', ','<':' меньше ','>':' больше '},
+ en:{'=':' equals ','·':' times ','×':' times ','/':' divided by ','²':' squared ','³':' cubed ','√':' square root of ','−':' minus ','Δ':' delta ','≈':' approximately ','π':' pi ','ρ':' rho ','λ':' lambda ','ν':' nu ','μ':' mu ','α':' alpha ','ω':' omega ','η':' eta ','°C':' degrees Celsius','°':' degrees','%':' percent','→':', ','<':' less than ','>':' greater than '}};
+const spText=s=>{const M=SPK[LANG]||SPK.ru;s=String(s).replace(/\p{Extended_Pictographic}|\uFE0F/gu,' ');s=s.replace(/°C|[=·×\/²³√−Δ≈πρλνμαωη°%→<>]/g,m=>M[m]||m);s=s.replace(/₀/g,' 0').replace(/₁/g,' 1').replace(/₂/g,' 2');return s.replace(/\s+/g,' ').trim()};
+let SPON=null,VWARN=0;
+function ttsOK(){return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance=='function'}
+function speakStop(){try{speechSynthesis.cancel()}catch(e){}if(SPON){const b=SPON;SPON=null;b.textContent=b.dataset.lbl}}
+function speak(text,btn){if(!ttsOK()){pToast(AX('noTTS'));return}if(SPON){const same=SPON===btn;speakStop();if(same)return}
+  const code={kk:'kk-KZ',ru:'ru-RU',en:'en-US'}[LANG];const vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith(LANG));
+  if(!v&&LANG=='kk'){v=vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith('ru'));if(vs.length&&!VWARN++)pToast(AX('noVoice'))}
+  const parts=spText(text).match(/[^.!?;:]+[.!?;:]*/g)||[];if(!parts.length)return;speechSynthesis.cancel();
+  if(btn){SPON=btn;btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent=AX('ttsStop')}
+  parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang=v?v.lang:code;if(v)u.voice=v;u.rate=0.92;if(i==parts.length-1)u.onend=u.onerror=()=>{if(SPON===btn)speakStop()};speechSynthesis.speak(u)})}
+if(ttsOK())try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
+function taskSpeech(t,i){let s=AX('task',[i+1])+' '+plain(t.q)+'. ';
+  if(t.type=='mc'||t.type=='multi')s+=t.perm.map((o,k)=>AX('opt',[k+1])+' '+plain(t.opts[o])+'.').join(' ');
+  if(t.type=='order')s+=AX('orderS')+' '+TOUR.ans[i].map(o=>plain(t.opts[o])).join('; ')+'.';
+  if(t.type=='match')s+=AX('pair')+' '+t.opts.map(p=>plain(p[0])).join('; ')+'. — '+t.rperm.map(j=>plain(t.opts[j][1])).join('; ')+'.';
+  if(t.unit)s+=' '+AX('ans')+' '+t.unit+'.';return s}
+function hlNums(el){if(!el)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const L=[];while(w.nextNode())L.push(w.currentNode);
+  L.forEach(n=>{if(!/\d/.test(n.nodeValue)||n.parentNode.closest('svg,.numh'))return;const f=document.createDocumentFragment();n.nodeValue.split(/(\d+(?:[.,]\d+)?)/).forEach((p,k)=>{if(k%2){const b=document.createElement('b');b.className='numh';b.textContent=p;f.appendChild(b)}else if(p)f.appendChild(document.createTextNode(p))});n.parentNode.replaceChild(f,n)})}
+function tourPost(T,t,i){const tk=app.querySelector('.tk');if(tk&&ttsOK()){tk.insertAdjacentHTML('beforeend',`<button type="button" class="ttsb" id="ttsb">${AX('tts')}</button>`);$('#ttsb').onclick=e=>speak(taskSpeech(t,i),e.currentTarget)}
+  if(AXS.nums)hlNums(app.querySelector('.tq'));if(t.type=='video'){const m=$('#media');if(m)m.insertAdjacentHTML('afterend',`<p class="vnote">${AX('vidNote')}</p>`)}
+  const tm=$('#tmr');if(tm){tm.setAttribute('role','timer');tm.setAttribute('aria-live','off')}
+  const tq=app.querySelector('.tq');if(tq){tq.tabIndex=-1;if(T._kbd){T._kbd=0;tq.focus({preventScroll:true})}}
+  ['#prv','#nxt'].forEach(s=>{const b=$(s);if(b)b.addEventListener('keydown',()=>{T._kbd=1})});app.querySelectorAll('[data-j]').forEach(b=>b.addEventListener('keydown',()=>{T._kbd=1}));
+  const inp=$('#inp');const sync=()=>inp&&inp.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-checked',b.classList.contains('on')));sync();if(inp)inp.addEventListener('click',()=>setTimeout(sync,0))}
+/* панель */
+function axPanel(){const sw=(k,l)=>`<label class="axsw"><input type="checkbox" data-ax="${k}" ${AXS[k]?'checked':''}><span>${l}</span></label>`;
+  modal(`<h3>♿ ${AX('aTitle')}</h3><div class="axg"><div><b class="axl">${AX('aSize')}</b><div class="seg" id="axfs">${[0,1,2].map(n=>`<button type="button" data-fs="${n}" class="${AXS.fs==n?'on':''}" aria-label="${AX('sizeL')[n]}" style="font-size:${15+n*3}px">${AX('fs')[n]}</button>`).join('')}</div></div>
+   ${sw('hc',AX('aHc'))}${sw('dys',AX('aDys'))}${sw('still',AX('aStill'))}${sw('ruler',AX('aRuler'))}${sw('quiet',AX('aQuiet'))}${sw('hideT',AX('aHideT'))}${sw('nums',AX('aNums'))}</div>
+   <div class="row" style="margin-top:14px">${ttsOK()?`<button type="button" class="btn soft sm" id="axrd">${AX('aRead')}</button>`:''}<button type="button" class="btn soft sm" id="axrs">${AX('aReset')}</button></div>
+   <p style="color:var(--mute);font-size:14px;margin:12px 0 0">${AX('aNote')}</p><div class="row" style="margin-top:14px"><button class="btn pri" data-close>${AX('aDone')}</button></div>`,m=>{
+    const save=()=>{LS.set('fz_a11y',AXS);axApply()};
+    m.querySelectorAll('[data-ax]').forEach(c=>c.onchange=()=>{AXS[c.dataset.ax]=c.checked;save();if(c.dataset.ax=='nums'&&c.checked&&location.hash=='#tour')hlNums(app.querySelector('.tq'))});
+    m.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{AXS.fs=+b.dataset.fs;m.querySelectorAll('[data-fs]').forEach(x=>x.classList.toggle('on',x==b));save()});
+    const rd=m.querySelector('#axrd');if(rd)rd.onclick=e=>{const c=app.cloneNode(true);c.querySelectorAll('button,select,input,textarea,svg,canvas,script,.pager,.crumbs').forEach(x=>x.remove());speak(c.innerText.slice(0,6000),e.currentTarget)};
+    m.querySelector('#axrs').onclick=()=>{Object.assign(AXS,{fs:0,hc:false,dys:false,still:false,ruler:false,quiet:false,hideT:false,nums:false});save();m.remove();axPanel()};
+    const f=m.querySelector('[data-fs].on');if(f)f.focus()})}
+/* ерекше жағдай, инклюзивті трек */
+const isSen=u=>!!u&&(+u.sen>0||u.track=='inc');
+const TMUL=()=>isSen(ME)?1.5:1;
+const RDEF=ROUNDS.map(r=>r&&{...r});const RINC=[0,20,20,25,25,30];
+function setRounds(){const inc=ME&&ME.track=='inc';for(let r=1;r<=5;r++)Object.assign(ROUNDS[r],inc?{time:RINC[r],pass:50,d:AX('incD')[r-1]}:RDEF[r]);MAXV=isSen(ME)?6:3}
+TRACK.inc=AX('incTrack');ROLE.inc=AX('incRole');
+function storyHTML(){return`<ol class="story">${AX('st').map(([e,t],k)=>`<li><span class="se">${e}</span><span class="sn">${k+1}</span><span>${esc(t)}</span></li>`).join('')}</ol>`}
+function storyThen(r,go){if(!isSen(ME)){go();return}modal(`<h3>${AX('story')}</h3><p style="color:var(--mute);margin-top:-6px">${AX('storyL')}</p>${storyHTML()}<div class="msg info">⏳ ${AX('senTitle')} — ${Math.round(ROUNDS[r].time*TMUL())} ${IU.min}</div><div class="row" style="margin-top:14px"><button class="btn pri" id="sok">${AX('storyOk')}</button></div>`,m=>{const b=m.querySelector('#sok');b.focus();b.onclick=()=>{m.remove();go()}})}
+function axDecorate(h){const page=document.querySelector('#app .page');
+  if(h=='register'&&SRV2&&page&&!page.querySelector('#senbox')){const ok=$('#f-ok');const anchor=ok&&ok.closest('.chk');const inc=ROLEF=='inc';
+    if(anchor)anchor.insertAdjacentHTML('beforebegin',`<div id="senbox" class="senbox">${inc?`<div class="msg info" style="margin:0 0 10px">${AX('incInfo')}</div>`:''}<label class="chk"><input type="checkbox" id="f-sen" ${inc||FV._sen?'checked':''} ${inc?'disabled':''}><span><b>♿ ${AX('senL')}</b><br><small style="color:var(--mute)">${AX('senS')}</small></span></label></div>`);
+    const s=$('#f-sen');if(s)s.onchange=()=>{FV._sen=s.checked?1:0}}
+  if(h=='rules'&&page&&!page.querySelector('.story')){const pg=page.querySelector('.pager');const html=`<h3>${AX('rIncH')}</h3><p>${AX('rInc')}</p><h3>${AX('story')}</h3>${storyHTML()}`;pg?pg.insertAdjacentHTML('beforebegin',html):page.insertAdjacentHTML('beforeend',html)}
+  if(h=='rating'&&page&&!page.querySelector('.senleg')){const w=$('#rtw');if(w)w.insertAdjacentHTML('afterend',`<p class="senleg">${AX('senMark')}</p>`)}
+  if(h=='home'&&!document.querySelector('.incsec')){const m=document.querySelector('.meet');if(m)m.insertAdjacentHTML('afterend',`<section class="sec incsec"><div class="wrap"><h2>${AX('homeInc')}</h2><p class="lead">${AX('homeIncL')}</p><div class="incg">${AX('hi').map(([e,t,d])=>`<div><span class="se">${e}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div><div class="row" style="margin-top:22px"><a class="btn" href="#register">${AX('homeIncB')}</a><button type="button" class="btn soft" id="axh">${AX('homeIncA')}</button></div></div></section>`);const b=$('#axh');if(b)b.onclick=axPanel}}
+let SRV2=!API_URL;
+function axInit(){if(document.getElementById('a11yb'))return;if(API_URL)API.stats().then(s=>{SRV2=+s.v>=2;if(SRV2&&location.hash=='#register'&&!ME)route()}).catch(()=>{});const lg=document.getElementById('lang');if(lg)lg.insertAdjacentHTML('beforebegin',`<button type="button" id="a11yb" class="a11yb" aria-label="${esc(AX('a11y'))}" title="${esc(AX('a11y'))}">♿</button>`);
+  document.body.insertAdjacentHTML('afterbegin',`<a class="skip" href="#app" onclick="event.preventDefault();const a=document.getElementById('app');a.tabIndex=-1;a.focus()">${AX('skip')}</a>`);
+  const b=document.getElementById('a11yb');if(b)b.onclick=axPanel;axApply();addEventListener('hashchange',speakStop)}
+
+const motiv=id=>{const L=isSen(ME)?AX('motSen'):MOTIV;return L[hashStr(id)%L.length]};
+const boot=async d=>{applyStatic();dock();axInit();langChooser();if(d&&d.FV)FV=d.FV;if(d&&d.tour)window._hotTour=d.tour;await refreshMe();route()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 

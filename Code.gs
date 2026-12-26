@@ -6,16 +6,20 @@
  * 4) Начать развёртывание → Новое развёртывание → Тип: Веб-приложение;
  *    Запуск от имени: «Я»; У кого есть доступ: «Все». Скопируйте URL веб-приложения.
  * 5) Вставьте URL в файл сайта: window.FZ_API_URL = "https://script.google.com/macros/s/…/exec";
+ * Обновление кода: вставьте новый код → Развернуть → Управление развёртываниями → ✎ (изменить) →
+ *    Версия: «Новая версия» → Развернуть. URL при этом не меняется.
  */
 var SH = {
-  Users: ['id','created','email','ph','salt','token','role','track','lname','fname','mname','org','city','spec','course','exp','grade','phone'],
+  Users: ['id','created','email','ph','salt','token','role','track','lname','fname','mname','org','city','spec','course','exp','grade','phone','sen'],
   Attempts: ['id','uid','round','started','finished','score','max','pct','passed','dur','certNo','answers'],
   Reviews: ['id','uid','name','role','stars','text','date','hidden'],
   Messages: ['id','date','name','contact','text']
 };
 var PASS = [0, 60, 60, 65, 65, 70];
 var TIME = [0, 25, 30, 35, 40, 45];
-var NUMS = {created:1,round:1,started:1,finished:1,score:1,max:1,pct:1,dur:1,stars:1,date:1,course:1,grade:1};
+var TIME_INC = [0, 20, 20, 25, 25, 30], PASS_INC = 50; // инклюзивный трек «Открытый мир»
+function isSen(u) { return Number(u.sen) > 0 || u.track === 'inc'; }
+var NUMS = {created:1,round:1,started:1,finished:1,score:1,max:1,pct:1,dur:1,stars:1,date:1,course:1,grade:1,sen:1};
 
 function setup() {
   var ss = SpreadsheetApp.getActive();
@@ -48,7 +52,10 @@ function doPost(e) {
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 /* ---------- хранилище ---------- */
-function sheet(n) { var s = SpreadsheetApp.getActive().getSheetByName(n); if (!s) { setup(); s = SpreadsheetApp.getActive().getSheetByName(n); } return s; }
+var HEADOK = {};
+function sheet(n) { var s = SpreadsheetApp.getActive().getSheetByName(n); if (!s) { setup(); s = SpreadsheetApp.getActive().getSheetByName(n); }
+  if (!HEADOK[n]) { HEADOK[n] = 1; if (s.getLastColumn() < SH[n].length) s.getRange(1, 1, 1, SH[n].length).setValues([SH[n]]).setFontWeight('bold'); }
+  return s; }
 function rows(n) {
   var v = sheet(n).getDataRange().getValues(), h = v.shift();
   return v.map(function (r, i) { var o = { _row: i + 2 }; h.forEach(function (k, j) { o[k] = NUMS[k] ? Number(r[j] || 0) : (k === 'passed' || k === 'hidden') ? String(r[j]) === 'true' : String(r[j]); }); return o; });
@@ -78,7 +85,7 @@ function rating() {
   return U.filter(function (u) { return by[u.id]; }).map(function (u) {
     var a = by[u.id], rs = [1, 2, 3, 4, 5].map(function (r) { var x = a.filter(function (y) { return y.round === r; })[0]; return x ? (x.passed ? 'p' : 'f') : ''; });
     var passed = 0; for (var r = 1; r <= 5; r++) { if (rs[r - 1] === 'p') passed = r; else break; }
-    return { name: short(u), track: u.track, org: u.org, city: u.city, rounds: rs, passed: passed,
+    return { name: short(u), sen: isSen(u) ? 1 : 0, track: u.track, org: u.org, city: u.city, rounds: rs, passed: passed,
       total: Math.round(a.reduce(function (s, x) { return s + x.score; }, 0) * 10) / 10, last: Math.max.apply(null, a.map(function (x) { return x.finished; })) };
   }).sort(function (x, y) { return y.passed - x.passed || y.total - x.total || x.last - y.last; });
 }
@@ -90,11 +97,11 @@ function handle(q) {
     case 'register': {
       var u = q.user || {}, email = clip(u.email, 120).trim().toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !u.lname || !u.fname || !/^[0-9a-f]{64}$/.test(q.ph || '')) throw new Error('Проверьте данные регистрации.');
-      if (['school', 'uni', 'tch'].indexOf(u.role) < 0 || ['g7', 'g8', 'g9', 'g10', 'g11', 'uni', 'tch'].indexOf(u.track) < 0) throw new Error('Неверная категория.');
+      if (['school', 'uni', 'tch', 'inc'].indexOf(u.role) < 0 || ['g7', 'g8', 'g9', 'g10', 'g11', 'uni', 'tch', 'inc'].indexOf(u.track) < 0) throw new Error('Неверная категория.');
       if (rows('Users').some(function (x) { return x.email === email; })) throw new Error('Пользователь с таким e-mail уже зарегистрирован. Войдите в кабинет.');
       var salt = uid(), rec = { id: uid(), created: now, email: email, ph: sha(salt + '|' + q.ph), salt: salt, token: Utilities.getUuid(), role: u.role, track: u.track,
         lname: clip(u.lname, 60), fname: clip(u.fname, 60), mname: clip(u.mname, 60), org: clip(u.org, 160), city: clip(u.city, 80), spec: clip(u.spec, 120),
-        course: Number(u.course) || '', exp: clip(u.exp, 10), grade: Number(u.grade) || '', phone: clip(u.phone, 30) };
+        course: Number(u.course) || '', exp: clip(u.exp, 10), grade: Number(u.grade) || '', phone: clip(u.phone, 30), sen: (Number(u.sen) || u.track === 'inc') ? 1 : 0 };
       append('Users', rec);
       return { ok: true, token: rec.token, user: pub(rec) };
     }
@@ -121,16 +128,17 @@ function handle(q) {
       var at = rows('Attempts').filter(function (a) { return a.uid === bu.id && a.round === rr && !a.finished; })[0];
       if (!at) throw new Error('Попытка не найдена или уже сдана.');
       var max = Math.min(100, Math.max(1, Number(q.max) || 60)), score = Math.min(max, Math.max(0, Number(q.score) || 0)), pct = Math.round(score / max * 100);
-      var late = now - at.started > (TIME[rr] + 3) * 60000;
+      var inc = bu.track === 'inc', lim = (inc ? TIME_INC : TIME)[rr] * (isSen(bu) ? 1.5 : 1);
+      var late = now - at.started > (lim + 3) * 60000;
       var n = rows('Attempts').filter(function (a) { return a.finished; }).length + 1;
-      at.finished = now; at.score = score; at.max = max; at.pct = pct; at.passed = pct >= PASS[rr] && !late; at.dur = Math.round((now - at.started) / 1000);
+      at.finished = now; at.score = score; at.max = max; at.pct = pct; at.passed = pct >= (inc ? PASS_INC : PASS[rr]) && !late; at.dur = Math.round((now - at.started) / 1000);
       at.certNo = 'FZ-' + new Date().getFullYear() + '-' + ('0000' + n).slice(-5); at.answers = clip(JSON.stringify(q.answers || []), 45000);
       update('Attempts', at);
       delete at.answers; delete at._row;
       return { ok: true, attempt: at };
     }
     case 'rating': return { ok: true, rows: rating() };
-    case 'stats': { var rt = rating(); return { ok: true, users: rows('Users').length, done: rt.filter(function (x) { return x.passed === 5; }).length }; }
+    case 'stats': { var rt = rating(); return { ok: true, v: 2, users: rows('Users').length, done: rt.filter(function (x) { return x.passed === 5; }).length }; }
     case 'reviews': return { ok: true, rows: rows('Reviews').filter(function (x) { return !x.hidden; }).sort(function (a, b) { return b.date - a.date; }).map(function (x) { return { id: x.id, name: x.name, role: x.role, stars: x.stars, text: x.text, date: x.date }; }) };
     case 'addReview': {
       var ru = userBy(q.token), st = Math.min(5, Math.max(1, Number(q.stars) || 5)), t = clip(q.text, 1500).trim();
