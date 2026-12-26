@@ -2,6 +2,8 @@
  * Сервер олимпиады «Пять уровней» на Google Apps Script + Google Таблица.
  * 1) Создайте Google-таблицу → Расширения → Apps Script → вставьте этот код вместо содержимого Code.gs.
  * 2) Настройки проекта (шестерёнка) → Свойства скрипта → добавьте ADMIN_PASSWORD = ваш пароль разработчика.
+ *    (Можно и отдельный проект на script.google.com: тогда таблица создастся сама, ссылка — в журнале setup.
+ *     Чтобы подключить существующую таблицу, добавьте свойство скрипта SHEET_ID = ID таблицы из её адреса.)
  * 3) Выберите функцию setup и нажмите «Выполнить» (разрешите доступ к таблице).
  * 4) Начать развёртывание → Новое развёртывание → Тип: Веб-приложение;
  *    Запуск от имени: «Я»; У кого есть доступ: «Все». Скопируйте URL веб-приложения.
@@ -20,16 +22,31 @@ var TIME = [0, 25, 30, 35, 40, 45];
 var TIME_INC = [0, 20, 20, 25, 25, 30], PASS_INC = 50; // инклюзивный трек «Открытый мир»
 var NUMS = {created:1,round:1,started:1,finished:1,score:1,max:1,pct:1,dur:1,stars:1,date:1,course:1,grade:1,sen:1};
 
+/* Таблица данных: таблица, к которой привязан скрипт; иначе — таблица из свойства SHEET_ID;
+   иначе создаётся новая таблица, и её ID запоминается в SHEET_ID. */
+var _DB = null;
+function DB() {
+  if (_DB) return _DB;
+  var a = null; try { a = SpreadsheetApp.getActive(); } catch (e) {}
+  if (a) return (_DB = a);
+  var P = PropertiesService.getScriptProperties(), id = P.getProperty('SHEET_ID');
+  if (id) return (_DB = SpreadsheetApp.openById(id.trim()));
+  _DB = SpreadsheetApp.create('Олимпиада «Бес деңгей» — деректер');
+  P.setProperty('SHEET_ID', _DB.getId());
+  return _DB;
+}
+
 function setup() {
-  var ss = SpreadsheetApp.getActive();
+  var ss = DB();
   Object.keys(SH).forEach(function (n) {
     var s = ss.getSheetByName(n) || ss.insertSheet(n);
     s.getRange(1, 1, s.getMaxRows(), SH[n].length).setNumberFormat('@');
     s.getRange(1, 1, 1, SH[n].length).setValues([SH[n]]).setFontWeight('bold');
     s.setFrozenRows(1);
   });
+  Logger.log('Таблица данных: ' + ss.getUrl());
   if (!PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD')) {
-    Logger.log('Не забудьте добавить свойство скрипта ADMIN_PASSWORD!');
+    Logger.log('Не забудьте добавить свойство скрипта ADMIN_PASSWORD (пароль разработчика)!');
   }
 }
 
@@ -54,7 +71,7 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 
 /* ---------- хранилище ---------- */
 var HEADOK = {};
-function sheet(n) { var s = SpreadsheetApp.getActive().getSheetByName(n); if (!s) { setup(); s = SpreadsheetApp.getActive().getSheetByName(n); }
+function sheet(n) { var s = DB().getSheetByName(n); if (!s) { setup(); s = DB().getSheetByName(n); }
   if (!HEADOK[n]) { HEADOK[n] = 1; if (s.getLastColumn() < SH[n].length) s.getRange(1, 1, 1, SH[n].length).setValues([SH[n]]).setFontWeight('bold'); }
   return s; }
 function rows(n) {
