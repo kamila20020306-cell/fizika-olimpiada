@@ -18,7 +18,6 @@ var SH = {
 var PASS = [0, 60, 60, 65, 65, 70];
 var TIME = [0, 25, 30, 35, 40, 45];
 var TIME_INC = [0, 20, 20, 25, 25, 30], PASS_INC = 50; // инклюзивный трек «Открытый мир»
-function isSen(u) { return Number(u.sen) > 0 || u.track === 'inc'; }
 var NUMS = {created:1,round:1,started:1,finished:1,score:1,max:1,pct:1,dur:1,stars:1,date:1,course:1,grade:1,sen:1};
 
 function setup() {
@@ -33,6 +32,8 @@ function setup() {
     Logger.log('Не забудьте добавить свойство скрипта ADMIN_PASSWORD!');
   }
 }
+
+function isSen(u) { u = u || {}; return Number(u.sen) > 0 || u.track === 'inc'; }
 
 function doGet() { return out({ ok: true, service: 'fizolimp' }); }
 
