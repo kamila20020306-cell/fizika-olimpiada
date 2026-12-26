@@ -138,7 +138,16 @@ function handle(q) {
       return { ok: true, attempt: at };
     }
     case 'rating': return { ok: true, rows: rating() };
-    case 'stats': { var rt = rating(); return { ok: true, v: 2, users: rows('Users').length, done: rt.filter(function (x) { return x.passed === 5; }).length }; }
+    case 'verify': {
+      var vno = clip(q.no, 40).trim().toUpperCase(), vg = /-G$/.test(vno), vn0 = vg ? vno.slice(0, -2) : vno;
+      var va = rows('Attempts').filter(function (a) { return a.finished && a.certNo === vn0; })[0];
+      if (!va || (vg && !(va.round === 5 && va.passed))) return { ok: true, found: false };
+      var vu = rows('Users').filter(function (x) { return x.id === va.uid; })[0] || {};
+      var vt = vg ? rows('Attempts').filter(function (a) { return a.uid === va.uid && a.finished; }).reduce(function (s, a) { return s + a.score; }, 0) : va.score, vm = vg ? 300 : va.max;
+      return { ok: true, found: true, cert: { no: vno, name: [vu.lname, vu.fname, vu.mname].filter(function (x) { return x; }).join(' '), track: vu.track, round: va.round,
+        score: Math.round(vt * 10) / 10, max: vm, pct: Math.round(vt / vm * 100), passed: va.passed, date: va.finished, grand: vg ? 1 : 0 } };
+    }
+    case 'stats': { var rt = rating(); return { ok: true, v: 3, users: rows('Users').length, done: rt.filter(function (x) { return x.passed === 5; }).length }; }
     case 'reviews': return { ok: true, rows: rows('Reviews').filter(function (x) { return !x.hidden; }).sort(function (a, b) { return b.date - a.date; }).map(function (x) { return { id: x.id, name: x.name, role: x.role, stars: x.stars, text: x.text, date: x.date }; }) };
     case 'addReview': {
       var ru = userBy(q.token), st = Math.min(5, Math.max(1, Number(q.stars) || 5)), t = clip(q.text, 1500).trim();
